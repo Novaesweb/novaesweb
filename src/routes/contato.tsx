@@ -35,7 +35,7 @@ export const Route = createFileRoute("/contato")({
 function Contato() {
   const [faqsAbertas, setFaqsAbertas] = useState(false);
   return (
-    <div className="min-h-screen overflow-x-hidden">
+    <div className="min-h-screen overflow-x-clip">
       <SiteHeader active="Contato" />
       <section className="mx-auto max-w-[1800px] px-4 py-12 sm:px-8 xl:px-14">
         <p className="text-sm font-semibold tracking-[0.25em] text-neon-pink">VAMOS CONVERSAR</p>

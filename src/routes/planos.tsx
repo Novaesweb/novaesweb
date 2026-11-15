@@ -185,7 +185,7 @@ function Planos() {
               ))}
             </div>
           </div>
-          <p className="absolute right-8 top-10 hidden rotate-[-12deg] font-display text-2xl italic md:block">
+          <p className="mt-4 font-display text-lg font-medium text-foreground/85 md:mt-0 md:text-right">
             Mais que sites, criamos identidade!
           </p>
         </div>

@@ -113,7 +113,7 @@ function Index() {
     return () => observer.disconnect();
   }, [carregarModelos]);
   return (
-    <div className="min-h-screen overflow-x-hidden">
+    <div className="min-h-screen overflow-x-clip">
       <SiteHeader active="Início" />
 
       {/* Hero original com imagem cobrindo toda a tela de início */}
@@ -132,20 +132,22 @@ function Index() {
           {/* Linha luminosa no final da imagem em harmonia com a paleta neon */}
           <div className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-neon-pink to-transparent opacity-85 shadow-[0_0_16px_rgba(236,72,153,0.7)]" />
         </div>
-        <div className="relative mx-auto w-full max-w-[1800px] px-4 py-10 sm:px-8 lg:grid lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:items-center lg:gap-8 lg:py-12 xl:grid-cols-[minmax(0,580px)_minmax(0,1fr)] xl:gap-12 xl:px-14 2xl:grid-cols-[minmax(0,640px)_minmax(0,1fr)]">
+        <div className="relative mx-auto w-full max-w-[1800px] px-4 py-10 sm:px-8 lg:grid lg:grid-cols-[minmax(0,430px)_minmax(0,1fr)] lg:items-center lg:gap-4 lg:py-12 xl:grid-cols-[minmax(0,580px)_minmax(0,1fr)] xl:gap-4 xl:pl-10 xl:pr-6 2xl:grid-cols-[minmax(0,600px)_minmax(0,1fr)] 2xl:pr-10">
           <div data-testid="hero-text-column" className="mx-auto w-full max-w-2xl lg:mx-0 lg:max-w-none">
-            <span className="inline-block rounded-full border border-neon-pink px-4 py-1 text-xs font-semibold tracking-[0.2em]">
+            <span className="inline-block text-xs font-semibold tracking-[0.2em] text-neon-pink">
               SITES E SISTEMAS SOB MEDIDA
             </span>
             <HeroTechText />
-            <p className="mt-5 text-lg text-muted-foreground">
+            <p className="mt-5 text-lg leading-relaxed text-foreground/85">
               Criamos sites, lojas virtuais e sistemas personalizados para fortalecer sua marca,
               facilitar sua operação e acompanhar a evolução do seu negócio.
             </p>
             <img
               src={portrait}
               alt="Imagem de apresentação da marca NovaesWeb"
-              className="mt-6 w-full rounded-2xl border border-neon-violet/30 object-cover shadow-neon lg:hidden"
+              width={1376}
+              height={768}
+              className="mt-6 h-auto w-full rounded-2xl border border-neon-violet/30 object-cover shadow-neon lg:hidden"
               loading="eager"
               fetchPriority="high"
               decoding="async"
@@ -166,13 +168,15 @@ function Index() {
             </div>
           </div>
           <div data-testid="hero-media-column" className="hidden lg:flex lg:flex-col lg:items-end">
-            <p className="mb-8 mr-4 rotate-[-6deg] font-display text-xl italic xl:text-2xl">
+            <p className="mb-3 self-start font-display text-base font-medium text-foreground/85 xl:text-lg">
               Mais que sites, criamos identidade!
             </p>
             <img
               src={portrait}
               alt="Imagem de apresentação da marca NovaesWeb"
-              className="h-auto w-full max-w-[920px] max-h-[540px] object-contain [mask-image:linear-gradient(to_right,transparent_0%,black_10%,black_96%,transparent_100%)]"
+              width={1376}
+              height={768}
+              className="h-auto w-full max-w-[1080px] max-h-[620px] object-contain [mask-image:linear-gradient(to_right,transparent_0%,black_10%,black_96%,transparent_100%)]"
               loading="eager"
               fetchPriority="high"
               decoding="async"
@@ -182,24 +186,17 @@ function Index() {
       </section>
 
       <ServiceHighlights />
-      <section className="mx-auto max-w-[1800px] px-4 pb-10 sm:px-8 xl:px-14">
+      <section className="below-fold-section mx-auto max-w-[1800px] px-4 py-12 sm:px-8 xl:px-14">
         {/* Modelos de Demonstração */}
         <div id="modelos" ref={modelosRef} className="scroll-mt-24">
-          <div className="text-sm font-semibold tracking-[0.25em] text-neon-pink">VEJA FUNCIONANDO</div>
-          <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="text-3xl font-bold sm:text-4xl">Veja nossos projetos</h2>
-            <p className="max-w-xl text-muted-foreground">Explore os modelos e teste a experiência de quem visita o seu site.</p>
+            <p className="max-w-xl text-foreground/80">Explore os modelos e teste a experiência de quem visita o seu site.</p>
           </div>
-          <div id="lista-modelos" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div id="lista-modelos" className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {(mostrarTodosModelos ? modelos : modelos.slice(0, 3)).map((m) => (
               <a key={m.url} href={m.url} target="_blank" rel="noopener noreferrer"
-                className="group flex flex-col overflow-hidden rounded-xl border border-neon-violet/40 bg-card transition hover:-translate-y-1 hover:border-neon-pink hover:shadow-neon">
-                <div className="flex items-center gap-1.5 border-b border-border px-2.5 py-1.5">
-                  <span className="h-2 w-2 rounded-full bg-neon-pink/70" />
-                  <span className="h-2 w-2 rounded-full bg-neon-violet/70" />
-                  <span className="h-2 w-2 rounded-full bg-muted-foreground/50" />
-                  <span className="ml-1.5 truncate text-[11px] text-muted-foreground">{m.url.replace("https://", "")}</span>
-                </div>
+                className="group flex flex-col overflow-hidden rounded-2xl border border-neon-violet/40 bg-card transition hover:-translate-y-1 hover:border-neon-pink hover:shadow-neon">
                 <div className="overflow-hidden">
                   {carregarModelos ? (
                     <img
@@ -214,10 +211,10 @@ function Index() {
                     <div className="aspect-[16/10] w-full bg-muted/20" aria-hidden="true" />
                   )}
                 </div>
-                <div className="flex flex-1 flex-col p-4">
-                  <span className="w-fit rounded-full border border-neon-violet/50 px-2.5 py-0.5 text-[11px] text-neon-pink">{m.nicho}</span>
-                  <h3 className="mt-2 text-lg font-bold">{m.nome}</h3>
-                  <p className="mt-1 flex-1 text-xs leading-relaxed text-muted-foreground">{m.d}</p>
+                <div className="flex flex-1 flex-col p-5">
+                  <span className="text-xs font-semibold tracking-wide text-neon-pink">{m.nicho}</span>
+                  <h3 className="mt-1.5 text-lg font-bold">{m.nome}</h3>
+                  <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted-foreground">{m.d}</p>
                   <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-neon-pink">Ver site ao vivo <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
                 </div>
               </a>
@@ -245,7 +242,7 @@ function Index() {
       <AboutHighlight />
       <DecisionHighlights />
 
-      <section aria-label="Fale com a NovaesWeb" className="mx-auto max-w-[1800px] px-4 pb-10 pt-4 sm:px-8 xl:px-14">
+      <section aria-label="Fale com a NovaesWeb" className="below-fold-section mx-auto max-w-[1800px] px-4 pb-10 pt-4 sm:px-8 xl:px-14">
         {/* Banner de Contato Rápido */}
         <div id="contato" className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border-2 border-neon-pink bg-card p-7 shadow-neon">
           <div className="flex items-center gap-5">

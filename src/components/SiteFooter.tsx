@@ -4,7 +4,7 @@ import { legalDocs } from "@/data/legal";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/40 px-4 py-6 sm:px-8 xl:px-14">
+    <footer className="below-fold-section border-t border-border/40 px-4 py-6 sm:px-8 xl:px-14">
       <div className="mx-auto mb-4 flex max-w-[1800px] flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <Link to="/" className="font-display text-lg font-bold">Novaes<span className="text-neon-pink">Web</span></Link>
         <nav aria-label="Navegação do rodapé" className="flex flex-wrap gap-x-5 text-sm text-muted-foreground">

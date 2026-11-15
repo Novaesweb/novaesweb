@@ -32,13 +32,10 @@ export function PlansSummarySection() {
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="text-sm font-semibold tracking-[0.25em] text-neon-pink">
-            PLANOS OFICIAIS NOVAESWEB
-          </span>
-          <h2 id="titulo-planos-resumo" className="mt-2 text-3xl font-bold sm:text-4xl">
+          <h2 id="titulo-planos-resumo" className="text-3xl font-bold sm:text-4xl">
             Escolha a estrutura ideal para o seu negócio
           </h2>
-          <p className="mt-2 max-w-2xl text-base text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-foreground/80">
             Do site institucional de pagamento único aos planos completos com franquia mensal de
             pedidos aceitos e continuidade garantida sem bloqueio de vendas.
           </p>
@@ -62,14 +59,14 @@ export function PlansSummarySection() {
           return (
             <article
               key={plan.id}
-              className={`relative flex flex-col rounded-2xl bg-card/90 p-6 transition hover:-translate-y-1 hover:shadow-neon ${
+              className={`relative flex flex-col rounded-3xl bg-card/90 p-4 transition hover:-translate-y-1 hover:shadow-neon ${
                 isHighlighted
                   ? "border-2 border-neon-pink shadow-neon"
                   : "border border-border hover:border-neon-pink"
               }`}
             >
               {isHighlighted && (
-                <span className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-neon px-3 py-1 text-[11px] font-bold tracking-wider text-primary-foreground shadow-neon">
+                <span className="mb-2 inline-flex w-fit items-center gap-1.5 text-xs font-bold tracking-wider text-neon-pink">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   DESTAQUE PARA DELIVERY
                 </span>
@@ -112,7 +109,7 @@ export function PlansSummarySection() {
                       <strong className="text-foreground">R$ {brl(plan.setup)}</strong>
                     </p>
                     {plan.annualTotal && (
-                      <p className="mt-1 text-[11px] font-semibold text-neon-emerald">
+                      <p className="mt-1 text-xs font-semibold text-neon-emerald">
                         Opção Anual: R$ {brl(plan.annualTotal)}/ano (2 meses grátis)
                       </p>
                     )}
@@ -121,9 +118,9 @@ export function PlansSummarySection() {
               </div>
 
               {/* Destaque de franquia de pedidos e excedente */}
-              <div className="mt-4 rounded-xl border border-neon-violet/40 bg-background/70 p-3.5">
+              <div className="mt-4 rounded-lg border border-neon-violet/40 bg-background/70 p-3.5">
                 {q.noBlockBadge && (
-                  <span className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-neon-emerald/50 bg-neon-emerald/15 px-2.5 py-0.5 text-[11px] font-bold text-neon-emerald">
+                  <span className="mb-1.5 inline-flex items-center gap-1.5 text-xs font-bold text-neon-emerald">
                     <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                     {q.noBlockBadge}
                   </span>
@@ -224,7 +221,7 @@ export function PlansSummarySection() {
         })}
 
         {/* Card 4: NOVAES EMPRESARIAL */}
-        <article className="flex flex-col rounded-2xl border border-neon-violet/60 bg-card/90 p-6 transition hover:-translate-y-1 hover:border-neon-pink hover:shadow-neon">
+        <article className="flex flex-col rounded-3xl border border-neon-violet/60 bg-card/90 p-4 transition hover:-translate-y-1 hover:border-neon-pink hover:shadow-neon">
           <div className="flex items-center gap-3">
             <Building2 className="h-8 w-8 shrink-0 text-neon-pink" aria-hidden="true" />
             <div>
@@ -242,7 +239,7 @@ export function PlansSummarySection() {
             </p>
           </div>
 
-          <div className="mt-4 rounded-xl border border-neon-violet/40 bg-background/70 p-3.5">
+          <div className="mt-4 rounded-lg border border-neon-violet/40 bg-background/70 p-3.5">
             <p className="text-sm font-bold text-foreground">
               Quantidade de pedidos personalizada
             </p>

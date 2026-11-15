@@ -17,9 +17,6 @@ export function AnimatedBackground() {
       {/* Malha de pontos digital sutil e estática */}
       <div className="ambient-grid absolute inset-0" />
 
-      {/* Linha luminosa discreta */}
-      <div className="ambient-scanline" />
-
       {/* Vinheta suave para garantir legibilidade dos textos */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/15 to-background/45" />
     </div>

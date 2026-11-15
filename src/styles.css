@@ -141,7 +141,7 @@
   --popover-foreground: oklch(0.97 0.01 300);
   --primary: oklch(0.65 0.29 320);
   --primary-foreground: oklch(0.99 0 0);
-  --muted-foreground: oklch(0.8 0.03 300);
+  --muted-foreground: oklch(0.84 0.025 300);
   --border: oklch(0.6 0.22 305 / 26%);
   --neon-violet: oklch(0.55 0.27 295);
   --neon-pink: oklch(0.68 0.3 335);
@@ -172,19 +172,57 @@
 
   html {
     background-color: #080512;
+    color-scheme: dark;
+    scrollbar-color: oklch(0.55 0.27 295 / 65%) oklch(0.13 0.04 285);
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--neon-pink) 38%, transparent);
+    color: var(--foreground);
   }
 
   body {
     background-color: transparent;
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    line-height: 1.6;
     min-height: 100vh;
+    min-height: 100dvh;
   }
-  h1, h2, h3 { font-family: var(--font-display); }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+  }
+  h1:not(.hero-tech-heading), h2, h3 {
+    text-wrap: balance;
+  }
+  main p, article p, section p {
+    text-wrap: pretty;
+  }
 
   select option {
     background-color: var(--color-card);
     color: var(--color-foreground);
+  }
+
+  .below-fold-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 420px;
+  }
+
+  textarea.lead-field {
+    resize: vertical;
+  }
+
+  @supports (field-sizing: content) {
+    textarea.lead-field {
+      field-sizing: content;
+      max-height: 16rem;
+    }
+  }
+
+  .lead-field:not(input[type="range"]):user-invalid {
+    border-color: var(--destructive);
   }
 }
 
@@ -343,5 +381,18 @@
     object-position: right top;
     -webkit-mask-image: linear-gradient(to right, transparent 0%, black 18%);
     mask-image: linear-gradient(to right, transparent 0%, black 18%);
+  }
+}
+
+/* Transição de entrada discreta para mensagens úteis de retorno no formulário */
+.feedback-enter {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.25s ease-out, translate 0.25s ease-out;
+}
+@starting-style {
+  .feedback-enter {
+    opacity: 0;
+    translate: 0 6px;
   }
 }
