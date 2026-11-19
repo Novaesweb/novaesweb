@@ -24,7 +24,7 @@ export function SiteFooter() {
             <Link
               key={d.id}
               to={d.id === "termos" ? "/termos" : d.id === "privacidade" ? "/privacidade" : "/reembolso"}
-              className="inline-flex min-h-9 items-center underline decoration-border underline-offset-4 transition hover:text-neon-pink hover:decoration-neon-pink"
+              className="inline-flex min-h-11 items-center underline decoration-border underline-offset-4 transition hover:text-neon-pink hover:decoration-neon-pink"
             >
               {d.short}
             </Link>
@@ -32,7 +32,7 @@ export function SiteFooter() {
           <Button
             variant="link"
             onClick={() => window.dispatchEvent(new Event("novaes:privacy-open"))}
-            className="min-h-9 h-auto whitespace-normal px-0 text-muted-foreground underline underline-offset-4 hover:text-neon-pink"
+            className="min-h-11 h-auto whitespace-normal px-0 text-muted-foreground underline underline-offset-4 hover:text-neon-pink"
           >
             Preferências de privacidade
           </Button>

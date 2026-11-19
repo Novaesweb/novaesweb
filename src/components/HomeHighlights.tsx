@@ -16,6 +16,58 @@ const services = [
   { Icon: Code2, title: "Sistemas sob medida", text: "Ferramentas pensadas para as necessidades e os processos do seu negócio." },
 ];
 
+const painToSolution = [
+  {
+    problem: "Taxas por pedido em aplicativos terceiros",
+    solution: "Site e cardápio próprios sem comissão por venda",
+    detail: "Você mantém sua margem nos pedidos recorrentes e constrói contato direto com quem compra.",
+  },
+  {
+    problem: "Mensagens soltas e demora para fechar pedidos no WhatsApp",
+    solution: "Catálogo organizado que gera pedido pronto em poucos toques",
+    detail: "Seu cliente escolhe itens, adicionais e entrega com clareza antes mesmo de enviar a mensagem.",
+  },
+  {
+    problem: "Site genérico ou pesado que espanta visitas no celular",
+    solution: "Estrutura rápida e sob medida para o seu negócio",
+    detail: "Layout pensado primeiro para a tela do celular, com foco em leitura ágil e contato imediato.",
+  },
+];
+
+export function ProblemSolutionSection() {
+  return (
+    <section aria-labelledby="problema-solucao-titulo" className={section}>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-2xl">
+          <h2 id="problema-solucao-titulo" className="text-2xl font-bold sm:text-3xl">
+            Do improviso ao seu próprio canal de vendas
+          </h2>
+          <p className="mt-2 text-base leading-relaxed text-foreground/80">
+            Entendemos os gargalos que travam negócios no digital e transformamos cada etapa em uma operação mais simples.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Link to="/planos" className={primaryLink}>
+            Ver planos e valores <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+          <Link to="/simulador-de-economia" className={secondaryLink}>
+            Simular minha economia <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+      <div className="mt-6 grid gap-5 md:grid-cols-3">
+        {painToSolution.map(({ problem, solution, detail }) => (
+          <article key={problem} className="flex flex-col rounded-2xl border border-border bg-card/85 p-5">
+            <p className="text-xs font-semibold tracking-wide text-muted-foreground">Antes: {problem}</p>
+            <h3 className="mt-2 text-lg font-bold text-foreground">{solution}</h3>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-foreground/80">{detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function ServiceHighlights() {
   return (
     <section id="servicos" aria-labelledby="servicos-resumo-titulo" className={section}>

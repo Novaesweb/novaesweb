@@ -41,7 +41,7 @@ export function SiteHeader({ active }: { active: string }) {
             <div className="text-xs text-muted-foreground">Soluções Digitais</div>
           </div>
         </Link>
-        <nav className="hidden gap-7 text-sm font-medium lg:flex">
+        <nav className="hidden gap-5 text-sm font-medium lg:flex">
           {nav.map((n) => (
             <Link
               key={n.label}
@@ -49,8 +49,8 @@ export function SiteHeader({ active }: { active: string }) {
               hash={n.hash}
               className={
                 n.label === active
-                  ? "border-b-2 border-neon-pink pb-1 font-semibold text-neon-pink"
-                  : "text-foreground/90 transition hover:text-neon-pink"
+                  ? "inline-flex min-h-11 items-center border-b-2 border-neon-pink px-1 font-semibold text-neon-pink"
+                  : "inline-flex min-h-11 items-center px-1 text-foreground/90 transition hover:text-neon-pink"
               }
             >
               {n.label}
@@ -63,7 +63,7 @@ export function SiteHeader({ active }: { active: string }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Falar no WhatsApp"
-            className="flex items-center gap-2 rounded-xl bg-neon px-3 py-3 text-sm font-semibold shadow-neon sm:px-5"
+            className="flex min-h-11 items-center gap-2 rounded-full bg-neon px-3.5 py-2.5 text-sm font-semibold shadow-neon sm:px-5"
           >
             <MessageCircle className="h-5 w-5" />{" "}
             <span className="hidden sm:inline">Falar no WhatsApp</span>

@@ -3,28 +3,29 @@ import { useEffect, useRef, useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HeroTechText } from "@/components/HeroTechText";
-import { ServiceHighlights, BusinessHighlight, AboutHighlight, DecisionHighlights } from "@/components/HomeHighlights";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ProblemSolutionSection, ServiceHighlights, BusinessHighlight, AboutHighlight, DecisionHighlights } from "@/components/HomeHighlights";
 import { ArrowRight, MessageCircle, ChevronDown } from "lucide-react";
 import portrait from "@/assets/portrait-wide.webp";
 import mBurger from "@/assets/modelo-burge-house.webp";
 import mAcai from "@/assets/modelo-a-a-royal-two.webp";
-import mFogo from "@/assets/modelo-fogo-na-brasa.jpg";
+import mFogo from "@/assets/modelo-fogo-na-brasa.webp";
 import mOlympus from "@/assets/modelo-olympus-burger.webp";
 import mPet from "@/assets/modelo-pet-em-casa.webp";
-import mBarber from "@/assets/modelo-dom-barber.png";
-import mAcaiPremium from "@/assets/modelo-acai-premium.png";
+import mBarber from "@/assets/modelo-dom-barber.webp";
+import mAcaiPremium from "@/assets/modelo-acai-premium.webp";
 import { whatsLink } from "@/data/plans";
 
 const WHATS = whatsLink();
 
 const modelos = [
-  { nome: "Burger House", nicho: "Hamburgueria · Delivery", url: "https://burge-house.vercel.app/", img: mBurger, d: "Cardápio digital, carrinho, checkout e acompanhamento do pedido, com painel para o dono." },
-  { nome: "Açaí Royal", nicho: "Açaiteria", url: "https://a-a-royal-two.vercel.app/", img: mAcai, d: "O cliente monta o açaí, escolhe os adicionais e pede direto pelo WhatsApp." },
-  { nome: "Dom Barber", nicho: "Barbearia · Agendamento", url: "https://barber-inky-alpha.vercel.app/", img: mBarber, d: "Site responsivo pensado principalmente para celular, com serviços, preços e agendamento de horário." },
-  { nome: "Fogo na Brasa", nicho: "Churrascaria · Lanches", url: "https://fogo-na-brasa.vercel.app/", img: mFogo, d: "Hambúrgueres, churrasco e lanches em uma vitrine que dá fome e leva ao pedido." },
-  { nome: "Olympus Burger", nicho: "Hamburgueria · Artesanal", url: "https://olympus-burger-menu-ashen.vercel.app/", img: mOlympus, d: "Cardápio com cara de marca premium: destaque para os lançamentos e pedido rápido." },
-  { nome: "Pet em Casa", nicho: "Pet Shop · Banho e Tosa", url: "https://pet-em-casa-liard.vercel.app/", img: mPet, d: "Serviços de banho e tosa com agendamento direto pelo site, do jeitinho que o pet merece." },
-  { nome: "Açaí Premium", nicho: "Açaiteria · Cardápio digital", url: "https://acaipremium-five.vercel.app/", img: mAcaiPremium, d: "Site responsivo pensado para celular, com cardápio, preços e montagem do pedido." },
+  { nome: "Burger House", nicho: "Hamburgueria · Delivery", url: "https://burge-house.vercel.app/", img: mBurger, w: 960, h: 600, d: "Cardápio digital, carrinho, checkout e acompanhamento do pedido, com painel para o dono." },
+  { nome: "Açaí Royal", nicho: "Açaiteria", url: "https://a-a-royal-two.vercel.app/", img: mAcai, w: 960, h: 600, d: "O cliente monta o açaí, escolhe os adicionais e pede direto pelo WhatsApp." },
+  { nome: "Dom Barber", nicho: "Barbearia · Agendamento", url: "https://barber-inky-alpha.vercel.app/", img: mBarber, w: 960, h: 540, d: "Site responsivo pensado principalmente para celular, com serviços, preços e agendamento de horário." },
+  { nome: "Fogo na Brasa", nicho: "Churrascaria · Lanches", url: "https://fogo-na-brasa.vercel.app/", img: mFogo, w: 960, h: 576, d: "Hambúrgueres, churrasco e lanches em uma vitrine que dá fome e leva ao pedido." },
+  { nome: "Olympus Burger", nicho: "Hamburgueria · Artesanal", url: "https://olympus-burger-menu-ashen.vercel.app/", img: mOlympus, w: 960, h: 600, d: "Cardápio com cara de marca premium: destaque para os lançamentos e pedido rápido." },
+  { nome: "Pet em Casa", nicho: "Pet Shop · Banho e Tosa", url: "https://pet-em-casa-liard.vercel.app/", img: mPet, w: 960, h: 600, d: "Serviços de banho e tosa com agendamento direto pelo site, do jeitinho que o pet merece." },
+  { nome: "Açaí Premium", nicho: "Açaiteria · Cardápio digital", url: "https://acaipremium-five.vercel.app/", img: mAcaiPremium, w: 960, h: 540, d: "Site responsivo pensado para celular, com cardápio, preços e montagem do pedido." },
 ];
 
 const homeJsonLd = {
@@ -127,8 +128,8 @@ function Index() {
             decoding="async"
             className="absolute inset-0 h-full w-full scale-105 object-cover object-[center_20%] opacity-30 blur-2xl"
           />
-          <div className="absolute inset-y-0 left-0 w-full lg:w-3/5 bg-gradient-to-r from-[#080512]/92 via-[#080512]/70 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#080512] via-[#080512]/60 to-transparent" />
+          <div className="absolute inset-y-0 left-0 w-full lg:w-3/5 bg-gradient-to-r from-surface-deep/92 via-surface-deep/70 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-surface-deep via-surface-deep/60 to-transparent" />
           {/* Linha luminosa no final da imagem em harmonia com a paleta neon */}
           <div className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-neon-pink to-transparent opacity-85 shadow-[0_0_16px_rgba(236,72,153,0.7)]" />
         </div>
@@ -155,13 +156,13 @@ function Index() {
             <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
               <a
                 href={WHATS}
-                className="flex w-full items-center justify-center gap-3 rounded-full bg-neon px-7 py-4 font-semibold shadow-neon sm:w-auto"
+                className="flex min-h-11 w-full items-center justify-center gap-3 rounded-full bg-neon px-7 py-4 font-semibold shadow-neon sm:w-auto"
               >
                 <MessageCircle className="h-5 w-5" /> Solicitar orçamento <ArrowRight className="h-5 w-5" />
               </a>
               <a
                 href="#modelos"
-                className="flex w-full items-center justify-center gap-3 rounded-full border-2 border-neon-pink px-8 py-4 font-semibold sm:w-auto"
+                className="flex min-h-11 w-full items-center justify-center gap-3 rounded-full border border-neon-pink px-8 py-4 font-semibold hover:bg-neon-pink/10 sm:w-auto"
               >
                 Ver projetos funcionando <ArrowRight className="h-5 w-5" />
               </a>
@@ -185,13 +186,19 @@ function Index() {
         </div>
       </section>
 
+      <ProblemSolutionSection />
       <ServiceHighlights />
       <section className="below-fold-section mx-auto max-w-[1800px] px-4 py-12 sm:px-8 xl:px-14">
         {/* Modelos de Demonstração */}
         <div id="modelos" ref={modelosRef} className="scroll-mt-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-3xl font-bold sm:text-4xl">Veja nossos projetos</h2>
-            <p className="max-w-xl text-foreground/80">Explore os modelos e teste a experiência de quem visita o seu site.</p>
+            <div>
+              <h2 className="text-3xl font-bold sm:text-4xl">Veja nossos projetos</h2>
+              <p className="mt-2 max-w-xl text-foreground/80">Explore os modelos e teste a experiência de quem visita o seu site.</p>
+            </div>
+            <Link to="/planos" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-neon-pink px-6 py-3 text-sm font-semibold transition hover:bg-neon-pink/10">
+              Ver planos e valores <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
           </div>
           <div id="lista-modelos" className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {(mostrarTodosModelos ? modelos : modelos.slice(0, 3)).map((m) => (
@@ -202,13 +209,15 @@ function Index() {
                     <img
                       src={m.img}
                       alt={`Site ${m.nome}`}
+                      width={m.w}
+                      height={m.h}
                       loading="lazy"
                       decoding="async"
                       fetchPriority="low"
                       className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="aspect-[16/10] w-full bg-muted/20" aria-hidden="true" />
+                    <Skeleton className="aspect-[16/10] w-full rounded-none" aria-hidden="true" />
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-5">
@@ -249,7 +258,8 @@ function Index() {
             <MessageCircle className="hidden h-10 w-10 shrink-0 text-neon-pink sm:block" />
             <div>
               <h3 className="text-2xl font-bold">Vamos conversar sobre o seu projeto?</h3>
-              <p className="text-muted-foreground">Conte sua ideia e receba uma proposta alinhada ao que você precisa.</p>
+              <p className="mt-1 text-foreground/80">Conte sua ideia e receba uma proposta alinhada ao que você precisa.</p>
+              <p className="mt-1 text-xs text-muted-foreground">Atendimento humano de seg. a sex., das 9h às 18h (Brasília) · Orçamento sem compromisso</p>
             </div>
           </div>
           <div id="cadastro" className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">

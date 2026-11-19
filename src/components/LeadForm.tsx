@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import { z } from "zod";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { whatsLink } from "@/data/plans";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 
@@ -177,10 +178,32 @@ export function LeadForm() {
         />
       </label>
       <p id="lead-privacy" className="text-sm leading-relaxed text-muted-foreground md:col-span-2">Usaremos os dados para responder ao seu pedido e preparar uma proposta pelo WhatsApp. A mensagem é opcional: não envie documentos, senhas ou dados sensíveis. Este pedido não autoriza publicidade. Saiba sobre armazenamento e seus direitos na <Link to="/privacidade" className="underline underline-offset-4">Política de privacidade</Link>.</p>
-      {erro && <p id="lead-error" role="alert" className="feedback-enter text-sm text-destructive md:col-span-2">{erro}</p>}
+      {erro && (
+        <div
+          id="lead-error"
+          role="alert"
+          className="feedback-enter flex flex-wrap items-center justify-between gap-3 rounded-xl border border-destructive/60 bg-destructive/15 px-4 py-3 text-sm text-foreground md:col-span-2"
+        >
+          <span>{erro}</span>
+          <a
+            href={whatsLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-neon-pink underline underline-offset-4"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            Falar pelo WhatsApp
+          </a>
+        </div>
+      )}
       <Button type="submit" disabled={status === "sending"}
         className="neon-pulse min-h-11 h-auto whitespace-normal inline-flex items-center justify-center gap-2 rounded-full bg-neon px-7 py-3 font-semibold shadow-neon disabled:opacity-60 md:col-span-2 md:justify-self-start">
-        <Send className="h-5 w-5" /> {status === "sending" ? "Enviando..." : "Quero ser chamado"}
+        {status === "sending" ? (
+          <Loader2 className="h-5 w-5 motion-safe:animate-spin" aria-hidden="true" />
+        ) : (
+          <Send className="h-5 w-5" aria-hidden="true" />
+        )}{" "}
+        {status === "sending" ? "Enviando..." : "Quero ser chamado"}
       </Button>
     </form>
   );
