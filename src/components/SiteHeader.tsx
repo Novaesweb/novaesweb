@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, MessageCircle, X } from "lucide-react";
-import logo from "@/assets/logo-mark.webp";
+import logo from "@/assets/logo-header.webp";
 import { whatsLink } from "@/data/plans";
 import { Button } from "@/components/ui/button";
 export const WHATS = whatsLink();
@@ -29,8 +29,9 @@ export function SiteHeader({ active }: { active: string }) {
           <img
             src={logo}
             alt="NovaesWeb"
+            width={48}
+            height={48}
             loading="eager"
-            fetchPriority="high"
             decoding="async"
             className="h-10 w-10 shrink-0 rounded-full object-cover shadow-neon sm:h-12 sm:w-12"
           />

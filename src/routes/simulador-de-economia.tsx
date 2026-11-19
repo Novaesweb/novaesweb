@@ -34,25 +34,36 @@ import {
 
 const simulatorJsonLd = {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "Simulador de Economia NovaesWeb",
-  url: "https://novaesweb.com.br/simulador-de-economia",
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "All",
-  description:
-    "Simulador interativo de custos para delivery: compare taxas de marketplaces (iFood, 99Food) com o canal próprio da NovaesWeb considerando franquia e pedidos excedentes.",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "BRL",
-  },
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.com.br/" },
+        { "@type": "ListItem", position: 2, name: "Simulador de Economia", item: "https://novaesweb.com.br/simulador-de-economia" },
+      ],
+    },
+    {
+      "@type": "WebApplication",
+      name: "Simulador de Economia NovaesWeb",
+      url: "https://novaesweb.com.br/simulador-de-economia",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "All",
+      description:
+        "Simulador interativo de custos para delivery: compare taxas de marketplaces (iFood, 99Food) com o canal próprio da NovaesWeb considerando franquia e pedidos excedentes.",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "BRL",
+      },
+    },
+  ],
 };
 
 export const Route = createFileRoute("/simulador-de-economia")({
   head: () => ({
     meta: [
       {
-        title: "Simulador de Economia — NovaesWeb | Compare Custos de Aplicativos e Site Próprio",
+        title: "Simulador de Economia Delivery — NovaesWeb",
       },
       {
         name: "description",

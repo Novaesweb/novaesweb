@@ -11,13 +11,15 @@ import portrait from "@/assets/portrait-wide.webp";
 export const Route = createFileRoute("/sobre")({
   head: () => ({
     meta: [
-      { title: "Sobre a NovaesWeb — Sua ideia merece ganhar espaço no digital" },
+      { title: "Sobre a NovaesWeb | Presença Digital Sob Medida" },
       { name: "description", content: "Conheça a NovaesWeb: criamos sites, lojas virtuais, sistemas e conteúdos digitais que transformam ideias em presença digital." },
       { property: "og:title", content: "Sobre a NovaesWeb — Soluções Digitais" },
       { property: "og:description", content: "Transformamos ideias em soluções digitais modernas, acessíveis e funcionais." },
+      { property: "og:url", content: "https://novaesweb.com.br/sobre" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://novaesweb.com.br/sobre" }],
   }),
   component: Sobre,
 });
@@ -159,7 +161,7 @@ function Sobre() {
           <div className="flex items-center gap-5">
             <Rocket className="h-12 w-12 text-neon-pink" />
             <div>
-              <h3 className="text-2xl font-bold">Vamos transformar sua ideia em realidade?</h3>
+              <h2 className="text-2xl font-bold">Vamos transformar sua ideia em realidade?</h2>
               <p className="text-muted-foreground">NovaesWeb — Sua marca, seu espaço, sua presença digital. Conte o que você deseja criar.</p>
             </div>
           </div>

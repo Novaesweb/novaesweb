@@ -10,6 +10,33 @@ import s3 from "@/assets/s3.webp";
 import s4 from "@/assets/s4.webp";
 import apiArt from "@/assets/api-whatsapp.webp";
 
+const servicosJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.com.br/" },
+        { "@type": "ListItem", position: 2, name: "Serviços", item: "https://novaesweb.com.br/servicos" },
+      ],
+    },
+    {
+      "@type": "Service",
+      name: "Criação de Sites, Delivery e Sistemas Personalizados",
+      provider: { "@id": "https://novaesweb.com.br/#organization" },
+      areaServed: "BR",
+      serviceType: [
+        "Sites Profissionais",
+        "Delivery e Cardápio Digital",
+        "Sistemas Personalizados",
+        "Identidade Visual",
+        "Redes Sociais e Integração WhatsApp API",
+      ],
+      url: "https://novaesweb.com.br/servicos",
+    },
+  ],
+};
+
 export const Route = createFileRoute("/servicos")({
   head: () => ({
     meta: [
@@ -21,6 +48,7 @@ export const Route = createFileRoute("/servicos")({
       { property: "og:type", content: "website" },
     ],
     links: [{ rel: "canonical", href: "https://novaesweb.com.br/servicos" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(servicosJsonLd) }],
   }),
   component: Servicos,
 });
@@ -52,9 +80,9 @@ function Servicos() {
           {services.map((s, i) => (
             <article key={s.t} className="relative flex flex-col rounded-xl border border-border bg-card p-2 transition hover:shadow-neon">
               <span className="absolute left-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-neon font-display font-bold shadow-neon">{i + 1}</span>
-              <img src={s.img} alt={s.t} className="aspect-[3/2] w-full rounded-lg object-cover" loading="lazy" />
+              <img src={s.img} alt={s.t} width={992} height={672} className="aspect-[3/2] w-full rounded-lg object-cover" loading="lazy" decoding="async" />
               <div className="flex flex-1 flex-col p-3">
-                <h3 className="text-lg font-semibold">{s.t}</h3>
+                <h2 className="text-lg font-semibold">{s.t}</h2>
                 <p className="mt-1 flex-1 text-sm text-muted-foreground">{s.d}</p>
               </div>
             </article>
@@ -96,7 +124,10 @@ function Servicos() {
         <img
           src={apiArt}
           alt="Integração com WhatsApp API"
+          width={560}
+          height={560}
           loading="lazy"
+          decoding="async"
           className="h-36 w-36 shrink-0 rounded-xl border border-neon-violet/40 object-cover shadow-neon sm:h-44 sm:w-44"
         />
         <div className="min-w-0 flex-1">

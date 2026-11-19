@@ -22,11 +22,28 @@ export const Route = createFileRoute("/contato")({
     ],
     links: [{ rel: "canonical", href: "https://novaesweb.com.br/contato" }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify({
-      "@context": "https://schema.org", "@type": "FAQPage",
-      mainEntity: generalFaqs.map(([question, answer]) => ({
-        "@type": "Question", name: question,
-        acceptedAnswer: { "@type": "Answer", text: answer },
-      })),
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.com.br/" },
+            { "@type": "ListItem", position: 2, name: "Contato", item: "https://novaesweb.com.br/contato" },
+          ],
+        },
+        {
+          "@type": "ContactPage",
+          name: "Contato — NovaesWeb",
+          url: "https://novaesweb.com.br/contato",
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: generalFaqs.map(([question, answer]) => ({
+            "@type": "Question", name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        },
+      ],
     }) }],
   }),
   component: Contato,

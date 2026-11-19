@@ -9,10 +9,31 @@ import { SiteFooter } from "@/components/SiteFooter";
 import portrait from "@/assets/portrait-wide.webp";
 import { whatsLink } from "@/data/plans";
 
+const quemSomosJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.com.br/" },
+        { "@type": "ListItem", position: 2, name: "Quem Somos", item: "https://novaesweb.com.br/quem-somos" },
+      ],
+    },
+    {
+      "@type": "AboutPage",
+      name: "Quem Somos — NovaesWeb",
+      url: "https://novaesweb.com.br/quem-somos",
+      description:
+        "Conheça a NovaesWeb: empresa especializada em sites profissionais, catálogos digitais e sistemas sob medida.",
+      mainEntity: { "@id": "https://novaesweb.com.br/#organization" },
+    },
+  ],
+};
+
 export const Route = createFileRoute("/quem-somos")({
   head: () => ({
     meta: [
-      { title: "Quem Somos — NovaesWeb | Sites e soluções digitais para o seu negócio" },
+      { title: "Quem Somos — NovaesWeb | Sites e Sistemas Sob Medida" },
       { name: "description", content: "Conheça a NovaesWeb: empresa especializada em sites profissionais, catálogos digitais, sistemas para negócios e soluções digitais para pequenos e médios negócios." },
       { property: "og:title", content: "Quem Somos — NovaesWeb" },
       { property: "og:description", content: "Tecnologia e soluções digitais para ajudar seu negócio a evoluir." },
@@ -21,6 +42,7 @@ export const Route = createFileRoute("/quem-somos")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://novaesweb.com.br/quem-somos" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(quemSomosJsonLd) }],
   }),
   component: QuemSomos,
 });
@@ -221,7 +243,7 @@ function QuemSomos() {
           <div className="flex items-center gap-5">
             <Rocket className="h-12 w-12 text-neon-pink" />
             <div>
-              <h3 className="text-2xl font-bold">Vamos transformar suas ideias em soluções digitais?</h3>
+              <h2 className="text-2xl font-bold">Vamos transformar suas ideias em soluções digitais?</h2>
               <p className="text-muted-foreground">
                 Conheça as possibilidades que a NovaesWeb oferece para criar uma presença online profissional e desenvolver ferramentas adequadas ao seu negócio.
               </p>

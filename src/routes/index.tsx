@@ -124,7 +124,10 @@ function Index() {
             src={portrait}
             alt=""
             aria-hidden="true"
+            width={1376}
+            height={768}
             loading="eager"
+            fetchPriority="high"
             decoding="async"
             className="absolute inset-0 h-full w-full scale-105 object-cover object-[center_20%] opacity-30 blur-2xl"
           />
@@ -257,7 +260,7 @@ function Index() {
           <div className="flex items-center gap-5">
             <MessageCircle className="hidden h-10 w-10 shrink-0 text-neon-pink sm:block" />
             <div>
-              <h3 className="text-2xl font-bold">Vamos conversar sobre o seu projeto?</h3>
+              <h2 className="text-2xl font-bold">Vamos conversar sobre o seu projeto?</h2>
               <p className="mt-1 text-foreground/80">Conte sua ideia e receba uma proposta alinhada ao que você precisa.</p>
               <p className="mt-1 text-xs text-muted-foreground">Atendimento humano de seg. a sex., das 9h às 18h (Brasília) · Orçamento sem compromisso</p>
             </div>

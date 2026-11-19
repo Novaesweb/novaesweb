@@ -31,7 +31,7 @@ export const Route = createFileRoute("/comparativo")({
   head: () => ({
     meta: [
       {
-        title: "Comparativo de Delivery: NovaesWeb vs. Aplicativos e Plataformas SaaS",
+        title: "NovaesWeb vs. Aplicativos de Delivery | Comparativo",
       },
       {
         name: "description",
@@ -62,22 +62,33 @@ export const Route = createFileRoute("/comparativo")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "WebPage",
-          name: "Comparativo de Canais de Delivery — NovaesWeb",
-          description:
-            "Comparativo transparente entre aplicativos de delivery, plataformas de link e site próprio NovaesWeb.",
-          url: "https://novaesweb.com.br/comparativo",
-          mainEntity: {
-            "@type": "FAQPage",
-            mainEntity: comparisonFaqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.q,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: faq.a,
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.com.br/" },
+                { "@type": "ListItem", position: 2, name: "Comparativo", item: "https://novaesweb.com.br/comparativo" },
+              ],
+            },
+            {
+              "@type": "WebPage",
+              name: "Comparativo de Canais de Delivery — NovaesWeb",
+              description:
+                "Comparativo transparente entre aplicativos de delivery, plataformas de link e site próprio NovaesWeb.",
+              url: "https://novaesweb.com.br/comparativo",
+              mainEntity: {
+                "@type": "FAQPage",
+                mainEntity: comparisonFaqs.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.q,
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: faq.a,
+                  },
+                })),
               },
-            })),
-          },
+            },
+          ],
         }),
       },
     ],

@@ -49,40 +49,51 @@ import { Button } from "@/components/ui/button";
 
 const plansJsonLd = {
   "@context": "https://schema.org",
-  "@type": "OfferCatalog",
-  name: "Planos Comerciais NovaesWeb",
-  url: "https://novaesweb.com.br/planos",
-  description:
-    "Planos de criação de site institucional, delivery com franquia de pedidos sem bloqueio e soluções sob medida.",
-  itemListElement: [
+  "@graph": [
     {
-      "@type": "Offer",
-      name: "Novaes Start",
-      description: "Site institucional sem sistema de pedidos. Pagamento único de R$ 630. Sem mensalidade obrigatória.",
-      price: "630.00",
-      priceCurrency: "BRL",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.com.br/" },
+        { "@type": "ListItem", position: 2, name: "Planos", item: "https://novaesweb.com.br/planos" },
+      ],
     },
     {
-      "@type": "Offer",
-      name: "Novaes Pro",
+      "@type": "OfferCatalog",
+      name: "Planos Comerciais NovaesWeb",
+      url: "https://novaesweb.com.br/planos",
       description:
-        "Site de delivery com 340 pedidos aceitos/mês incluídos. R$ 290 criação + R$ 190/mês ou R$ 1.900/ano (2 meses grátis). Pedido excedente: R$ 0,20.",
-      price: "190.00",
-      priceCurrency: "BRL",
-    },
-    {
-      "@type": "Offer",
-      name: "Novaes Premium",
-      description:
-        "Site de delivery com 750 pedidos aceitos/mês incluídos. R$ 490 criação + R$ 270/mês ou R$ 2.700/ano (2 meses grátis). Pedido excedente: R$ 0,15.",
-      price: "270.00",
-      priceCurrency: "BRL",
-    },
-    {
-      "@type": "Offer",
-      name: "Novaes Empresarial",
-      description: "Solução sob medida para redes e operações de alto volume. Condições personalizadas.",
-      priceCurrency: "BRL",
+        "Planos de criação de site institucional, delivery com franquia de pedidos sem bloqueio e soluções sob medida.",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          name: "Novaes Start",
+          description: "Site institucional sem sistema de pedidos. Pagamento único de R$ 630. Sem mensalidade obrigatória.",
+          price: "630.00",
+          priceCurrency: "BRL",
+        },
+        {
+          "@type": "Offer",
+          name: "Novaes Pro",
+          description:
+            "Site de delivery com 340 pedidos aceitos/mês incluídos. R$ 290 criação + R$ 190/mês ou R$ 1.900/ano (2 meses grátis). Pedido excedente: R$ 0,20.",
+          price: "190.00",
+          priceCurrency: "BRL",
+        },
+        {
+          "@type": "Offer",
+          name: "Novaes Premium",
+          description:
+            "Site de delivery com 750 pedidos aceitos/mês incluídos. R$ 490 criação + R$ 270/mês ou R$ 2.700/ano (2 meses grátis). Pedido excedente: R$ 0,15.",
+          price: "270.00",
+          priceCurrency: "BRL",
+        },
+        {
+          "@type": "Offer",
+          name: "Novaes Empresarial",
+          description: "Solução sob medida para redes e operações de alto volume. Condições personalizadas.",
+          priceCurrency: "BRL",
+        },
+      ],
     },
   ],
 };
@@ -90,7 +101,7 @@ const plansJsonLd = {
 export const Route = createFileRoute("/planos")({
   head: () => ({
     meta: [
-      { title: "Planos e Preços — NovaesWeb | Start, Pro, Premium e Empresarial" },
+      { title: "Planos e Preços NovaesWeb | Start, Pro e Premium" },
       {
         name: "description",
         content:
