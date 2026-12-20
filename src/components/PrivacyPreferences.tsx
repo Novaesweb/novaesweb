@@ -57,13 +57,13 @@ export function PrivacyPreferences() {
   }
 
   return <>
-    {loaded && !choice && <aside aria-label="Preferências de privacidade" className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background px-4 py-4 shadow-neon sm:px-8">
-      <div className="mx-auto flex max-w-[1800px] flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-2xl"><h2 className="text-lg font-semibold">Sua privacidade importa</h2><p className="mt-1 text-sm text-muted-foreground">Guardamos sua escolha neste navegador. Cookies opcionais só são usados com sua autorização. Hoje, a medição opcional está desativada. <Link to="/privacidade" className="underline underline-offset-4">Política de privacidade</Link>.</p></div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" className="min-h-11 whitespace-normal" onClick={() => save(true)}>Aceitar opcionais</Button>
-          <Button variant="outline" className="min-h-11 whitespace-normal" onClick={() => save(false)}>Recusar opcionais</Button>
-          <Button variant="outline" className="min-h-11 whitespace-normal" onClick={() => setOpen(true)}>Personalizar preferências</Button>
+    {loaded && !choice && <aside aria-label="Preferências de privacidade" className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-border bg-background/95 px-4 py-3 shadow-neon backdrop-blur sm:left-auto sm:max-w-md">
+      <div className="flex flex-col gap-3">
+        <div><h2 className="text-sm font-semibold">Sua privacidade importa</h2><p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">Cookies opcionais só com sua autorização. <Link to="/privacidade" className="underline underline-offset-4">Política de privacidade</Link>.</p></div>
+        <div className="flex flex-wrap gap-1.5">
+          <Button variant="outline" size="sm" className="min-h-9 whitespace-normal text-xs" onClick={() => save(true)}>Aceitar opcionais</Button>
+          <Button variant="outline" size="sm" className="min-h-9 whitespace-normal text-xs" onClick={() => save(false)}>Recusar opcionais</Button>
+          <Button variant="outline" size="sm" className="min-h-9 whitespace-normal text-xs" onClick={() => setOpen(true)}>Personalizar preferências</Button>
         </div>
       </div>
       {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}

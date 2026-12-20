@@ -57,6 +57,12 @@ describe("Ancoragem de preço anual e renomeação Business -> Pro", () => {
 
     const btnMensal = screen.getByRole("button", { name: "Mensal" });
     const btnAnual = screen.getByRole("button", { name: /Anual \(-16,7%\)/ });
+    // Padrão: abre no Mensal
+    expect(btnMensal).toHaveAttribute("aria-pressed", "true");
+    expect(btnAnual).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByTestId("price-main-business")).toHaveTextContent("190,00");
+
+    fireEvent.click(btnAnual);
     expect(btnAnual).toHaveAttribute("aria-pressed", "true");
     expect(btnMensal).toHaveAttribute("aria-pressed", "false");
 
@@ -119,6 +125,9 @@ describe("Ancoragem de preço anual e renomeação Business -> Pro", () => {
     expect(card).not.toBeNull();
     expect(screen.getByRole("heading", { name: "NOVAES PREMIUM" })).toBeInTheDocument();
 
+    // Padrão: abre no Mensal (270,00); anual continua disponível
+    expect(screen.getByTestId("price-main-premium")).toHaveTextContent("270,00");
+    fireEvent.click(screen.getByRole("button", { name: /Anual \(-16,7%\)/ }));
     expect(screen.getByTestId("price-main-premium")).toHaveTextContent("225,00");
     expect(screen.getByTestId("price-main-premium")).toHaveClass("text-white");
     expect(screen.getByTestId("annual-total-premium")).toHaveTextContent(

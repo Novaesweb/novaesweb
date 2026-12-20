@@ -729,7 +729,7 @@ export function PlanCard({ p }: { p: Plan }) {
   const [tab, setTab] = useState<"inclui" | "pagamento">("inclui");
   const [all, setAll] = useState(false);
   const [withSupport, setWithSupport] = useState(false);
-  const [billing, setBilling] = useState<"anual" | "mensal">("anual");
+  const [billing, setBilling] = useState<"anual" | "mensal">("mensal");
   const isOneTime = p.monthly === 0;
   const isHighlighted = p.id === "business";
   const I = icons[p.id];
