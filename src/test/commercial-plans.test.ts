@@ -18,8 +18,8 @@ describe("estrutura comercial da página de Planos", () => {
   it("preserva os preços aprovados", () => {
     expect(commercialPlans.map((p) => [p.setup, p.monthly])).toEqual([
       [630, 0],
-      [290, 190],
-      [490, 270],
+      [590, 190],
+      [890, 270],
     ]);
   });
 

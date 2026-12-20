@@ -17,7 +17,7 @@ export const plans = [
   },
   {
     id: "business" as PlanId, name: "NOVAES PRO", label: "Novaes Pro", tag: "Seu delivery com autonomia.", popular: true,
-    setup: 290, monthly: 190, optionalSupportMonthly: null, deadline: "5 a 8 dias úteis",
+    setup: 590, monthly: 190, optionalSupportMonthly: null, deadline: "5 a 8 dias úteis",
     annualTotal: 1900, annualMonthly: 158.33, annualSavings: 380,
     desc: "Cardápio digital com carrinho, checkout e painel simplificado para gerenciar pedidos e produtos.",
     items: ["Tudo que for aplicável do Start", "Cardápio digital dinâmico", "Carrinho e checkout", "CEP automático e dados salvos do cliente", "Pix, dinheiro e cartão na entrega", "Acompanhamento do pedido pelo site", "Painel simplificado: pedidos, produtos, preços e categorias", "Abrir/fechar loja, horário e taxa de entrega"],
@@ -25,7 +25,7 @@ export const plans = [
   },
   {
     id: "premium" as PlanId, name: "NOVAES PREMIUM", label: "Novaes Premium", tag: "Mais recursos para gerenciar sua loja.",
-    setup: 490, monthly: 270, optionalSupportMonthly: null, deadline: "10 a 15 dias úteis",
+    setup: 890, monthly: 270, optionalSupportMonthly: null, deadline: "10 a 15 dias úteis",
     annualTotal: 2700, annualMonthly: 225, annualSavings: 540,
     desc: "Gestão avançada da loja, com os recursos listados neste plano. Adicionais e soluções sob medida são contratados separadamente.",
     items: ["Tudo do Pro", "Combos e personalização de produtos", "Cupons e promoções", "Avaliações da comida e da entrega", "Painel avançado com dashboard e relatórios", "Financeiro e fechamento de caixa", "Equipe, permissões e marketing", "Impressão de comandas e pedidos manuais"],

@@ -14,25 +14,25 @@ import { allFaqs, faqsShown } from "@/data/faqs";
 
 describe("planos", () => {
   it("valores oficiais", () => {
-     expect(plans.map((p) => [p.setup, p.monthly])).toEqual([[630, 0], [290, 190], [490, 270]]);
+     expect(plans.map((p) => [p.setup, p.monthly])).toEqual([[630, 0], [590, 190], [890, 270]]);
   });
   it("entrada de 50%", () => {
-     expect(plans.map((p) => half(p.setup))).toEqual([315, 145, 245]);
+     expect(plans.map((p) => half(p.setup))).toEqual([315, 295, 445]);
   });
   it("whatsapp", () => {
     expect(whatsLink("x")).toBe("https://wa.me/5551991189293?text=x");
     const premium = plans.find((p) => p.id === "premium");
     if (!premium) throw new Error("Premium ausente");
-    expect(planWhatsMsg(premium)).toContain("Novaes Premium, com criação reduzida de R$ 490,00 e mensalidade de R$ 270,00");
+    expect(planWhatsMsg(premium)).toContain("Novaes Premium, com criação reduzida de R$ 890,00 e mensalidade de R$ 270,00");
   });
-  it("Pro custa 290 de criação e 190 por mês", () => {
+  it("Pro custa 590 de criação e 190 por mês", () => {
     const pro = plans.find((p) => p.id === "business");
     expect(pro?.name).toBe("NOVAES PRO");
     expect(pro?.label).toBe("Novaes Pro");
-    expect(pro?.setup).toBe(290);
+    expect(pro?.setup).toBe(590);
     expect(pro?.monthly).toBe(190);
     if (!pro) throw new Error("Pro ausente");
-    expect(planWhatsMsg(pro)).toContain("Novaes Pro, com criação reduzida de R$ 290,00 e mensalidade de R$ 190,00");
+    expect(planWhatsMsg(pro)).toContain("Novaes Pro, com criação reduzida de R$ 590,00 e mensalidade de R$ 190,00");
   });
 
   it("calcula ancoragem anual real para Pro e Premium", () => {
@@ -65,9 +65,9 @@ describe("planos", () => {
       initialTotalMonthly: 760,
     });
   });
-  it("Premium custa 490 de criação e 270 por mês", () => {
+  it("Premium custa 890 de criação e 270 por mês", () => {
     const premium = plans.find((p) => p.id === "premium");
-    expect(premium?.setup).toBe(490);
+    expect(premium?.setup).toBe(890);
     expect(premium?.monthly).toBe(270);
   });
   it("Premium mantém WhatsApp automático como adicional, não inclui tudo", () => {
