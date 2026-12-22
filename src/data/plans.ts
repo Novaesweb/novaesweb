@@ -56,9 +56,9 @@ export const planWhatsMsg = (p: (typeof plans)[number], withSupport = false, isA
     return `Olá, NovaesWeb! Tenho interesse no ${p.label}, com criação de R$ ${brl(p.setup)}, pagamento único e sem mensalidade obrigatória.${withSupport && p.optionalSupportMonthly ? ` Quero contratar também o suporte opcional de R$ ${brl(p.optionalSupportMonthly)} por mês.` : " Somente a criação, sem suporte contratado."} Gostaria de conversar sobre a contratação.`;
   }
   if (isAnnual && p.annualTotal) {
-    return `Olá, NovaesWeb! Tenho interesse no ${p.label} (Plano Anual com 2 meses grátis), com criação reduzida de R$ ${brl(p.setup)} e anuidade de R$ ${brl(p.annualTotal)} (R$ ${brl(p.annualMonthly ?? 0)}/mês). Total: R$ ${brl(p.setup + p.annualTotal)}. Gostaria de conversar sobre a contratação.`;
+    return `Olá, NovaesWeb! Tenho interesse no ${p.label} (Plano Anual com 2 meses grátis), com criação de R$ ${brl(p.setup)} e anuidade de R$ ${brl(p.annualTotal)} (R$ ${brl(p.annualMonthly ?? 0)}/mês). Total: R$ ${brl(p.setup + p.annualTotal)}. Gostaria de conversar sobre a contratação.`;
   }
-  return `Olá, NovaesWeb! Tenho interesse no ${p.label}, com criação reduzida de R$ ${brl(p.setup)} e mensalidade de R$ ${brl(p.monthly)}. Gostaria de conversar sobre a contratação.`;
+  return `Olá, NovaesWeb! Tenho interesse no ${p.label}, com criação de R$ ${brl(p.setup)} e mensalidade de R$ ${brl(p.monthly)}. Gostaria de conversar sobre a contratação.`;
 };
 
 // value per plan: true = incluído, false = não, string = observação

@@ -115,7 +115,7 @@ export function BusinessHighlight() {
               <p className="mt-1 text-xs text-neon-emerald">Ou <strong>R$ {brl(plan.annualTotal ?? 1900)}/ano</strong> (2 meses grátis)</p>
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Criação reduzida</p>
+              <p className="text-xs text-muted-foreground">Criação</p>
               <p className="mt-1 text-2xl font-bold text-foreground">R$ {brl(plan.setup)}</p>
               <p className="text-xs text-muted-foreground">Pagamento único facilitado</p>
             </div>

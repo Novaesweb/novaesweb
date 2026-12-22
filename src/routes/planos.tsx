@@ -822,7 +822,7 @@ export function PlanCard({ p }: { p: Plan }) {
               cobrado anualmente (12 meses)
             </p>
             <p className="mt-1 text-xs font-medium text-muted-foreground">
-              Criação única reduzida de R$ {brl(p.setup)} cobrada à parte na implantação
+              Criação única de R$ {brl(p.setup)} cobrada à parte na implantação
             </p>
           </>
         ) : (
@@ -843,7 +843,7 @@ export function PlanCard({ p }: { p: Plan }) {
               </p>
             )}
             <p className="mt-1 text-xs font-medium text-muted-foreground">
-              Criação reduzida de R$ {brl(p.setup)} cobrada à parte na implantação
+              Criação única de R$ {brl(p.setup)} cobrada à parte na implantação
             </p>
             {anchoring && (
               <p className="mt-1 text-xs font-semibold text-neon-emerald">

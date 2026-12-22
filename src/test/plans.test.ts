@@ -23,7 +23,7 @@ describe("planos", () => {
     expect(whatsLink("x")).toBe("https://wa.me/5551991189293?text=x");
     const premium = plans.find((p) => p.id === "premium");
     if (!premium) throw new Error("Premium ausente");
-    expect(planWhatsMsg(premium)).toContain("Novaes Premium, com criação reduzida de R$ 890,00 e mensalidade de R$ 270,00");
+    expect(planWhatsMsg(premium)).toContain("Novaes Premium, com criação de R$ 890,00 e mensalidade de R$ 270,00");
   });
   it("Pro custa 590 de criação e 190 por mês", () => {
     const pro = plans.find((p) => p.id === "business");
@@ -32,7 +32,7 @@ describe("planos", () => {
     expect(pro?.setup).toBe(590);
     expect(pro?.monthly).toBe(190);
     if (!pro) throw new Error("Pro ausente");
-    expect(planWhatsMsg(pro)).toContain("Novaes Pro, com criação reduzida de R$ 590,00 e mensalidade de R$ 190,00");
+    expect(planWhatsMsg(pro)).toContain("Novaes Pro, com criação de R$ 590,00 e mensalidade de R$ 190,00");
   });
 
   it("calcula ancoragem anual real para Pro e Premium", () => {

@@ -105,7 +105,7 @@ export function PlansSummarySection() {
                       <span className="text-xs text-muted-foreground">/mês</span>
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      Criação reduzida:{" "}
+                      Criação:{" "}
                       <strong className="text-foreground">R$ {brl(plan.setup)}</strong>
                     </p>
                     {plan.annualTotal && (
