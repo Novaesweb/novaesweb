@@ -38,11 +38,11 @@ export function AddonHighlights() {
           <article
             key={id}
             aria-labelledby={`extras-title-${id}`}
-            className="group rounded-2xl border border-neon-violet/50 bg-card/80 p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-neon-pink hover:shadow-neon motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="group rounded-2xl border border-border bg-card/85 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-neon-pink/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             <div className="flex items-center gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-neon-pink/40 bg-neon-violet/10 transition group-hover:scale-110 motion-reduce:group-hover:scale-100">
-                <Icon aria-hidden="true" className="h-6 w-6 text-neon-pink" />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-background/60">
+                <Icon aria-hidden="true" className="h-5 w-5 text-neon-pink" />
               </span>
               <h3 id={`extras-title-${id}`} className="text-xl font-bold">{name}</h3>
             </div>
@@ -51,20 +51,20 @@ export function AddonHighlights() {
         ))}
       </div>
 
-      <div className="mt-8 overflow-hidden rounded-2xl border border-neon-pink/60 bg-card p-6 text-center shadow-neon sm:p-8">
+      <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-card p-6 text-center sm:p-8">
         <h3 className="text-2xl font-extrabold sm:text-3xl">E isso é só o começo.</h3>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
           Essas são apenas algumas das possibilidades que a NovaesWeb pode oferecer. Temos diversas outras
           funcionalidades para personalizar e ampliar seu site conforme o crescimento do seu negócio.
         </p>
-        <p className="mt-4 font-display text-lg font-semibold text-neon-pink">
+        <p className="mt-4 font-display text-lg font-semibold text-foreground">
           Mais recursos. Mais possibilidades. Tudo em um só lugar.
         </p>
         <a
           href={whatsLink(extrasWhatsMsg)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-3 rounded-full bg-neon px-8 py-4 font-semibold shadow-neon transition hover:gap-5 motion-reduce:transition-none"
+          className="mt-6 inline-flex items-center gap-3 rounded-full bg-neon px-7 py-3.5 font-semibold text-primary-foreground shadow-neon transition hover:gap-4 motion-reduce:transition-none"
         >
           Conhecer possibilidades <ArrowRight aria-hidden="true" className="h-5 w-5" />
         </a>

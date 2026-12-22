@@ -4,13 +4,25 @@ import { whatsLink } from "@/data/plans";
 
 export function FloatingWhatsApp() {
   const [visivel, setVisivel] = useState(false);
+  const [bannerOpen, setBannerOpen] = useState(false);
 
   useEffect(() => {
     const aoRolar = () => setVisivel(window.scrollY > 320);
+    const aoMudarBanner = (event: Event) => {
+      const custom = event as CustomEvent<{ open?: boolean }>;
+      setBannerOpen(Boolean(custom.detail?.open));
+    };
+    setBannerOpen(document.documentElement.dataset["privacyBanner"] === "open");
     aoRolar();
     window.addEventListener("scroll", aoRolar, { passive: true });
-    return () => window.removeEventListener("scroll", aoRolar);
+    window.addEventListener("novaes:privacy-banner", aoMudarBanner);
+    return () => {
+      window.removeEventListener("scroll", aoRolar);
+      window.removeEventListener("novaes:privacy-banner", aoMudarBanner);
+    };
   }, []);
+
+  const mostrar = visivel && !bannerOpen;
 
   return (
     <a
@@ -18,14 +30,13 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"
-      aria-hidden={!visivel}
-      tabIndex={visivel ? 0 : -1}
-      className={`group fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-neon px-4 py-4 font-semibold shadow-neon transition-all duration-300 hover:gap-4 sm:bottom-8 sm:right-8 ${
-        visivel ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
+      aria-hidden={!mostrar}
+      tabIndex={mostrar ? 0 : -1}
+      className={`group fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full bg-neon px-4 py-3.5 font-semibold text-primary-foreground shadow-neon transition-all duration-300 hover:gap-3.5 sm:bottom-8 sm:right-8 ${
+        mostrar ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
       }`}
     >
-      <span aria-hidden className="pointer-events-none absolute -inset-0.5 rounded-full bg-neon-pink/25 blur-sm transition-opacity duration-300 group-hover:bg-neon-pink/40" />
-      <MessageCircle className="relative h-6 w-6" />
+      <MessageCircle className="relative h-5 w-5" />
       <span className="relative hidden text-sm sm:inline">Fale conosco</span>
     </a>
   );

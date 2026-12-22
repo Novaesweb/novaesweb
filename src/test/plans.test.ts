@@ -50,8 +50,8 @@ describe("planos", () => {
       savings: 380,
       equivalentMonthly: 158.33,
       discountPercent: 16.7,
-      initialTotalAnnual: 2190,
-      initialTotalMonthly: 480,
+      initialTotalAnnual: 2490,
+      initialTotalMonthly: 780,
     });
 
     const premiumAnchoring = getAnnualAnchoring(premium);
@@ -61,8 +61,8 @@ describe("planos", () => {
       savings: 540,
       equivalentMonthly: 225,
       discountPercent: 16.7,
-      initialTotalAnnual: 3190,
-      initialTotalMonthly: 760,
+      initialTotalAnnual: 3590,
+      initialTotalMonthly: 1160,
     });
   });
   it("Premium custa 890 de criação e 270 por mês", () => {

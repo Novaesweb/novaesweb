@@ -10,7 +10,6 @@ export function SiteFooter() {
         <nav aria-label="Navegação do rodapé" className="flex flex-wrap gap-x-5 text-sm text-muted-foreground">
           <Link to="/servicos" className="inline-flex min-h-11 items-center hover:text-neon-pink">Serviços</Link>
           <Link to="/planos" className="inline-flex min-h-11 items-center hover:text-neon-pink">Planos</Link>
-          <Link to="/simulador-de-economia" className="inline-flex min-h-11 items-center hover:text-neon-pink">Simulador</Link>
           <Link to="/comparativo" className="inline-flex min-h-11 items-center hover:text-neon-pink">Comparativo</Link>
           <Link to="/quem-somos" className="inline-flex min-h-11 items-center hover:text-neon-pink">Quem Somos</Link>
           <Link to="/contato" className="inline-flex min-h-11 items-center hover:text-neon-pink">Contato</Link>

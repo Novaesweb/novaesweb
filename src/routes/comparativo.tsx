@@ -1,11 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
-  Calculator,
   Check,
   CheckCircle2,
   Crown,
-  HeartHandshake,
   HelpCircle,
   MessageCircle,
   Minus,
@@ -19,8 +17,6 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import portrait from "@/assets/portrait-wide.webp";
-import { Button } from "@/components/ui/button";
 import { whatsLink } from "@/data/plans";
 import {
   comparisonDimensions,
@@ -105,50 +101,30 @@ export function ComparativoPage() {
     <div className="min-h-screen overflow-x-hidden">
       <SiteHeader active="Comparativo" />
 
-      {/* Hero da Página de Comparativo com Imagem da Marca */}
-      <section className="relative overflow-hidden min-h-[520px] md:min-h-[580px] flex flex-col justify-center">
-        <div className="absolute inset-0 w-full overflow-hidden pointer-events-none">
-          <img
-            src={portrait}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full scale-105 object-cover object-[center_20%] opacity-30 blur-2xl"
-          />
-          <img
-            src={portrait}
-            alt="Equipe NovaesWeb — Comparativo de Canais de Venda"
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="hero-portrait absolute inset-0 h-full w-full"
-          />
-          <div className="absolute inset-y-0 left-0 w-full md:w-3/5 bg-gradient-to-r from-[#080512]/92 via-[#080512]/70 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#080512] via-[#080512]/60 to-transparent" />
-          {/* Linha luminosa no final da imagem em harmonia com a paleta neon */}
-          <div className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-neon-pink to-transparent opacity-85 shadow-[0_0_16px_rgba(236,72,153,0.7)]" />
-        </div>
-        <div className="relative mx-auto w-full max-w-[1800px] px-4 pb-16 pt-16 sm:px-8 xl:px-14">
+      {/* Hero da Página de Comparativo limpo (sem texto sobre imagem) */}
+      <section className="border-b border-border/60">
+        <div className="mx-auto w-full max-w-[1800px] px-4 py-12 sm:px-8 lg:py-16 xl:px-14">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-neon-pink px-4 py-1 text-xs font-semibold tracking-[0.2em] text-neon-pink">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-muted-foreground">
               <Scale className="h-3.5 w-3.5" aria-hidden="true" />
               ANÁLISE COMPARATIVA DE MERCADO
             </span>
-            <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] sm:text-5xl md:text-6xl">
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] sm:text-5xl">
               Qual a melhor escolha para o seu <span className="text-neon">delivery vender mais?</span>
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
               Entenda lado a lado as diferenças entre vender pelos aplicativos de entrega, contratar
               plataformas de links genéricos ou ter seu próprio site profissional com a sua marca.
             </p>
           </div>
 
           {/* 3 Pilares Resumidos */}
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
             <div className="rounded-2xl border border-border bg-card/70 p-5">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 CANAL 1
               </span>
-              <h2 className="mt-1 text-xl font-bold">Marketplaces de Delivery</h2>
+              <h2 className="mt-1 text-lg font-bold">Marketplaces de Delivery</h2>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                 Ótimos para descobrir novos clientes, mas cobram de <strong>12% a 27% de comissão</strong> sobre
                 cada venda e retêm a base de contatos do seu negócio.
@@ -159,19 +135,19 @@ export function ComparativoPage() {
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 CANAL 2
               </span>
-              <h2 className="mt-1 text-xl font-bold">Plataformas SaaS de Link</h2>
+              <h2 className="mt-1 text-lg font-bold">Plataformas SaaS de Link</h2>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                 Sem comissão por venda, mas oferecem um <strong>link padronizado idêntico</strong> a milhares de
                 outros restaurantes e exigem que você configure tudo sozinho.
               </p>
             </div>
 
-            <div className="rounded-2xl border-2 border-neon-pink bg-card p-5 shadow-neon">
+            <div className="rounded-2xl border border-neon-pink/60 bg-card p-5">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-neon-pink">
                 <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                 CANAL PRÓPRIO
               </span>
-              <h2 className="mt-1 text-xl font-bold text-foreground">Site Próprio NovaesWeb</h2>
+              <h2 className="mt-1 text-lg font-bold text-foreground">Site Próprio NovaesWeb</h2>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                 <strong>0% de comissão por venda</strong>, site feito sob medida com a sua marca,
                 franquia de pedidos sem bloqueio e equipe que entrega pronto para faturar.
@@ -200,20 +176,20 @@ export function ComparativoPage() {
           </div>
 
           <Link
-            to="/simulador-de-economia"
-            className="inline-flex items-center gap-2 rounded-full border-2 border-neon-pink px-5 py-2.5 text-sm font-semibold transition hover:bg-neon-pink/10"
+            to="/planos"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-neon-pink/60 hover:text-neon-pink"
           >
-            <Calculator className="h-4 w-4 text-neon-pink" aria-hidden="true" />
-            Simular em números no seu negócio
+            Ver planos e valores
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
         </div>
 
-        {/* Tabela Responsiva */}
-        <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-card shadow-neon">
-          <div className="max-w-full overflow-x-auto [contain:inline-size]">
+        {/* Tabela Responsiva com cabeçalho fixo no desktop */}
+        <div className="mt-8 rounded-2xl border border-border bg-card">
+          <div className="max-w-full overflow-x-auto lg:overflow-visible [contain:inline-size] lg:[contain:none]">
             <table className="w-full min-w-[700px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-border bg-secondary/50">
+              <thead className="sticky top-[73px] z-10 bg-card">
+                <tr className="border-b border-border">
                   <th className="w-1/4 px-5 py-4 font-bold">Critério avaliado</th>
                   <th className="w-1/4 px-5 py-4 font-semibold text-muted-foreground">
                     Marketplaces (iFood, 99Food)
@@ -221,7 +197,7 @@ export function ComparativoPage() {
                   <th className="w-1/4 px-5 py-4 font-semibold text-muted-foreground">
                     Plataformas SaaS (Anota AI, Goomer)
                   </th>
-                  <th className="w-1/4 bg-neon/10 px-5 py-4 font-bold text-neon-pink">
+                  <th className="w-1/4 bg-neon-pink/5 px-5 py-4 font-bold text-foreground">
                     NovaesWeb (Site Próprio)
                   </th>
                 </tr>
@@ -356,43 +332,6 @@ export function ComparativoPage() {
         </div>
       </section>
 
-      {/* Seção de Conexão com o Simulador */}
-      <section className="mx-auto max-w-[1800px] px-4 pb-12 sm:px-8 xl:px-14">
-        <div className="rounded-3xl border-2 border-neon-violet bg-card/90 p-6 shadow-neon sm:p-10">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-8">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-neon/20 px-3.5 py-1 text-xs font-semibold text-neon-pink">
-                <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
-                SIMULADOR INTERATIVO
-              </span>
-              <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
-                Quanto dinheiro o seu negócio economizaria todo mês?
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Utilize nossa calculadora com os números reais do seu delivery: informe quantidade
-                de pedidos, ticket médio e veja o comparativo de custos com transição gradual.
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:justify-end">
-              <Link
-                to="/simulador-de-economia"
-                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-neon px-6 py-3 font-semibold shadow-neon transition"
-              >
-                <Calculator className="h-5 w-5" aria-hidden="true" />
-                Abrir simulador de economia
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/planos"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-muted-foreground transition hover:border-neon-pink hover:text-foreground"
-              >
-                Ver planos e valores oficiais
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ do Comparativo */}
       <section
         aria-labelledby="faq-comparativo-heading"
@@ -428,7 +367,7 @@ export function ComparativoPage() {
         </div>
 
         {/* CTA Final */}
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-6 rounded-2xl border-2 border-neon-pink bg-card p-6 shadow-neon sm:p-8">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-neon-pink/50 bg-card p-6 sm:p-8">
           <div>
             <h3 className="text-2xl font-bold">Pronto para criar o site próprio do seu delivery?</h3>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -439,11 +378,11 @@ export function ComparativoPage() {
             href={whatsMsg}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center gap-3 rounded-full bg-neon px-8 py-3.5 font-semibold shadow-neon transition"
+            className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-neon px-7 py-3 font-semibold text-primary-foreground shadow-neon transition"
           >
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Falar com a equipe no WhatsApp
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </section>

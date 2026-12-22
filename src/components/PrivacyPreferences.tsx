@@ -30,6 +30,15 @@ export function PrivacyPreferences() {
     trackApprovedPage(pathname, choice, analyticsConfiguration);
   }, [choice, loaded, pathname]);
 
+  useEffect(() => {
+    const isBannerVisible = loaded && !choice;
+    document.documentElement.dataset["privacyBanner"] = isBannerVisible ? "open" : "closed";
+    window.dispatchEvent(new CustomEvent("novaes:privacy-banner", { detail: { open: isBannerVisible } }));
+    return () => {
+      delete document.documentElement.dataset["privacyBanner"];
+    };
+  }, [loaded, choice]);
+
   function save(accepted: boolean) {
     const next: Preferences = { version: 1, analytics: accepted, savedAt: new Date().toISOString() };
     try { localStorage.setItem(PRIVACY_STORAGE_KEY, JSON.stringify(next)); }
@@ -57,16 +66,20 @@ export function PrivacyPreferences() {
   }
 
   return <>
-    {loaded && !choice && <aside aria-label="Preferências de privacidade" className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-border bg-background/95 px-4 py-3 shadow-neon backdrop-blur sm:left-auto sm:max-w-md">
-      <div className="flex flex-col gap-3">
-        <div><h2 className="text-sm font-semibold">Sua privacidade importa</h2><p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">Cookies opcionais só com sua autorização. <Link to="/privacidade" className="underline underline-offset-4">Política de privacidade</Link>.</p></div>
-        <div className="flex flex-wrap gap-1.5">
-          <Button variant="outline" size="sm" className="min-h-9 whitespace-normal text-xs" onClick={() => save(true)}>Aceitar opcionais</Button>
-          <Button variant="outline" size="sm" className="min-h-9 whitespace-normal text-xs" onClick={() => save(false)}>Recusar opcionais</Button>
-          <Button variant="outline" size="sm" className="min-h-9 whitespace-normal text-xs" onClick={() => setOpen(true)}>Personalizar preferências</Button>
+    {loaded && !choice && <aside aria-label="Preferências de privacidade" className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 px-4 py-2.5 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1800px] flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-4 xl:px-10">
+        <p className="text-xs leading-snug text-muted-foreground">
+          <strong className="font-semibold text-foreground">Sua privacidade importa.</strong>{" "}
+          Cookies opcionais só com sua autorização.{" "}
+          <Link to="/privacidade" className="underline underline-offset-4 hover:text-foreground">Política de privacidade</Link>.
+        </p>
+        <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0">
+          <Button variant="outline" size="sm" className="min-h-8 h-auto whitespace-normal px-2.5 py-1 text-xs" onClick={() => save(true)}>Aceitar opcionais</Button>
+          <Button variant="outline" size="sm" className="min-h-8 h-auto whitespace-normal px-2.5 py-1 text-xs" onClick={() => save(false)}>Recusar opcionais</Button>
+          <Button variant="ghost" size="sm" className="min-h-8 h-auto whitespace-normal px-2 py-1 text-xs text-muted-foreground hover:text-foreground" onClick={() => setOpen(true)}>Personalizar preferências</Button>
         </div>
       </div>
-      {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}
+      {error && <p role="alert" className="mt-1.5 text-center text-xs text-destructive">{error}</p>}
     </aside>}
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="max-h-[85dvh] max-w-[calc(100%-2rem)] overflow-y-auto border-neon-violet bg-card text-card-foreground sm:max-w-lg">

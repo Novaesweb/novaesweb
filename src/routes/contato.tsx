@@ -62,7 +62,7 @@ function Contato() {
       </section>
       {/* Formulário de Lead */}
       <section id="cadastro" className="mx-auto max-w-[1800px] px-4 pb-14 sm:px-8 xl:px-14">
-        <div className="mx-auto max-w-3xl rounded-3xl border border-neon-violet/30 bg-card/60 p-6 shadow-neon sm:p-10">
+        <div className="mx-auto max-w-3xl rounded-3xl border border-border bg-card/85 p-6 sm:p-10">
           <p className="text-sm font-semibold tracking-widest text-neon-pink">FALE COM A GENTE</p>
           <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Deixe seu contato e a gente te chama</h2>
           <p className="mt-2 mb-6 text-muted-foreground">Preencha rapidinho e retornamos pelo WhatsApp.</p>
@@ -80,7 +80,7 @@ function Contato() {
               <p className="mt-1 text-sm text-muted-foreground">As perguntas que mais recebemos — de sites e identidade visual a vídeos e integração no WhatsApp.</p>
             </div>
           </div>
-          <a href={WHATS} className="inline-flex items-center gap-2 rounded-full border-2 border-neon-pink px-5 py-3 text-sm font-semibold">
+          <a href={WHATS} className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-neon-pink/60 hover:text-neon-pink">
             <MessageCircle className="h-4 w-4" /> Não achou a sua? Fale com a gente
           </a>
         </div>
@@ -99,7 +99,7 @@ function Contato() {
               type="button"
               aria-expanded={faqsAbertas}
               onClick={() => setFaqsAbertas((v) => !v)}
-              className="min-h-11 h-auto whitespace-normal inline-flex items-center gap-2 rounded-full border border-neon-violet px-6 py-3 text-sm font-semibold text-neon-pink transition hover:bg-neon-violet/10"
+              className="min-h-11 h-auto whitespace-normal inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition hover:border-neon-pink/60 hover:text-neon-pink"
             >
               {faqsAbertas ? "Mostrar menos dúvidas" : `Ver todas as ${generalFaqs.length} dúvidas`}
               <ChevronDown className={`h-4 w-4 transition ${faqsAbertas ? "rotate-180" : ""}`} />

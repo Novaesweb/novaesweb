@@ -27,8 +27,8 @@ export const legalDocs: LegalDoc[] = [
         "h": "3. Planos e prazos estimados",
         "list": [
           "Novaes Start — somente criação por R$ 630,00, sem mensalidade obrigatória; prazo estimado de 2 a 4 dias úteis. Sem suporte, manutenção, hospedagem recorrente ou alterações mensais inclusas. Suporte opcional contratado separadamente por R$ 80,00 por mês.",
-          "Novaes Pro — criação R$ 578,00 + mensalidade R$ 190,00; prazo estimado de 5 a 8 dias úteis.",
-          "Novaes Premium — criação R$ 980,00 + mensalidade R$ 270,00; prazo estimado de 10 a 15 dias úteis. Inclui os recursos listados no plano, não todos os adicionais ou serviços da NovaesWeb.",
+          "Novaes Pro — criação R$ 590,00 + mensalidade R$ 190,00; prazo estimado de 5 a 8 dias úteis.",
+          "Novaes Premium — criação R$ 890,00 + mensalidade R$ 270,00; prazo estimado de 10 a 15 dias úteis. Inclui os recursos listados no plano, não todos os adicionais ou serviços da NovaesWeb.",
           "Novaes Personalizado — proposta sob medida para combinar recursos, módulos opcionais, automações e integrações oferecidos pela NovaesWeb, conforme compatibilidade, disponibilidade, escopo e orçamento aprovados.",
           "Os prazos começam após o recebimento dos materiais e das informações necessários. Mudanças de escopo e eventuais impedimentos devem ser comunicados e ajustados com o cliente.",
           "A descrição do plano e a proposta determinam os recursos incluídos. Módulos em planejamento ou sob consulta não são promessa de disponibilidade imediata."

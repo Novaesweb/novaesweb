@@ -79,7 +79,7 @@ describe("Ancoragem de preço anual e renomeação Business -> Pro", () => {
 
     const ctaAnual = screen.getByRole("link", { name: /Solicitar orçamento — Novaes Pro \(Anual\)/ });
     expect(decodeURIComponent(ctaAnual.getAttribute("href") ?? "")).toContain(
-      "Total para contratar (1º ano): R$ 2.190,00",
+      "Total para contratar (1º ano): R$ 2.490,00",
     );
 
     // Troca para Mensal no mesmo card sem recarregar nem perder benefícios
@@ -98,11 +98,11 @@ describe("Ancoragem de preço anual e renomeação Business -> Pro", () => {
       name: /Solicitar orçamento — Novaes Pro \(Mensal\)/,
     });
     expect(decodeURIComponent(ctaMensal.getAttribute("href") ?? "")).toContain(
-      "total inicial criação + 1ª mensalidade: R$ 480,00",
+      "total inicial criação + 1ª mensalidade: R$ 780,00",
     );
 
     // Benefícios preservados e aba Pagamento reflete o ciclo selecionado
-    expect(screen.getByText(proPlan.items[0])).toBeInTheDocument();
+    expect(screen.getByText(proPlan.items[0]!)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Pagamento" }));
     expect(screen.getByText("Mensalidade (340 pedidos aceitos incl.)")).toBeInTheDocument();
     expect(screen.getByText("Total inicial (criação + 1º mês)")).toBeInTheDocument();
@@ -147,7 +147,7 @@ describe("Ancoragem de preço anual e renomeação Business -> Pro", () => {
       name: /Solicitar orçamento — Novaes Premium \(Mensal\)/,
     });
     expect(decodeURIComponent(ctaMensal.getAttribute("href") ?? "")).toContain(
-      "total inicial criação + 1ª mensalidade: R$ 760,00",
+      "total inicial criação + 1ª mensalidade: R$ 1.160,00",
     );
   });
 

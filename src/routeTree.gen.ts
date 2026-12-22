@@ -17,7 +17,6 @@ import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as ReembolsoRouteImport } from './routes/reembolso'
 import { Route as ServicosRouteImport } from './routes/servicos'
-import { Route as SimuladorDeEconomiaRouteImport } from './routes/simulador-de-economia'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as TermosRouteImport } from './routes/termos'
 
@@ -61,11 +60,6 @@ const ServicosRoute = ServicosRouteImport.update({
   path: '/servicos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SimuladorDeEconomiaRoute = SimuladorDeEconomiaRouteImport.update({
-  id: '/simulador-de-economia',
-  path: '/simulador-de-economia',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SobreRoute = SobreRouteImport.update({
   id: '/sobre',
   path: '/sobre',
@@ -86,7 +80,6 @@ export interface FileRoutesByFullPath {
   '/quem-somos': typeof QuemSomosRoute
   '/reembolso': typeof ReembolsoRoute
   '/servicos': typeof ServicosRoute
-  '/simulador-de-economia': typeof SimuladorDeEconomiaRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
 }
@@ -99,7 +92,6 @@ export interface FileRoutesByTo {
   '/quem-somos': typeof QuemSomosRoute
   '/reembolso': typeof ReembolsoRoute
   '/servicos': typeof ServicosRoute
-  '/simulador-de-economia': typeof SimuladorDeEconomiaRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
 }
@@ -113,7 +105,6 @@ export interface FileRoutesById {
   '/quem-somos': typeof QuemSomosRoute
   '/reembolso': typeof ReembolsoRoute
   '/servicos': typeof ServicosRoute
-  '/simulador-de-economia': typeof SimuladorDeEconomiaRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
 }
@@ -128,7 +119,6 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/reembolso'
     | '/servicos'
-    | '/simulador-de-economia'
     | '/sobre'
     | '/termos'
   fileRoutesByTo: FileRoutesByTo
@@ -141,7 +131,6 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/reembolso'
     | '/servicos'
-    | '/simulador-de-economia'
     | '/sobre'
     | '/termos'
   id:
@@ -154,7 +143,6 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/reembolso'
     | '/servicos'
-    | '/simulador-de-economia'
     | '/sobre'
     | '/termos'
   fileRoutesById: FileRoutesById
@@ -168,7 +156,6 @@ export interface RootRouteChildren {
   QuemSomosRoute: typeof QuemSomosRoute
   ReembolsoRoute: typeof ReembolsoRoute
   ServicosRoute: typeof ServicosRoute
-  SimuladorDeEconomiaRoute: typeof SimuladorDeEconomiaRoute
   SobreRoute: typeof SobreRoute
   TermosRoute: typeof TermosRoute
 }
@@ -231,13 +218,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/simulador-de-economia': {
-      id: '/simulador-de-economia'
-      path: '/simulador-de-economia'
-      fullPath: '/simulador-de-economia'
-      preLoaderRoute: typeof SimuladorDeEconomiaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/sobre': {
       id: '/sobre'
       path: '/sobre'
@@ -264,7 +244,6 @@ const rootRouteChildren: RootRouteChildren = {
   QuemSomosRoute: QuemSomosRoute,
   ReembolsoRoute: ReembolsoRoute,
   ServicosRoute: ServicosRoute,
-  SimuladorDeEconomiaRoute: SimuladorDeEconomiaRoute,
   SobreRoute: SobreRoute,
   TermosRoute: TermosRoute,
 }

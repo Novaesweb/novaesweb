@@ -46,45 +46,35 @@ function Sobre() {
     <div className="min-h-screen overflow-x-hidden">
       <SiteHeader active="Sobre" />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden min-h-[520px] md:min-h-[580px] flex flex-col justify-center">
-        <div className="absolute inset-0 w-full overflow-hidden pointer-events-none">
-          <img
-            src={portrait}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full scale-105 object-cover object-[center_20%] opacity-30 blur-2xl"
-          />
-          <img
-            src={portrait}
-            alt="Imagem de apresentação da marca NovaesWeb"
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="hero-portrait absolute inset-0 h-full w-full"
-          />
-          <div className="absolute inset-y-0 left-0 w-full md:w-3/5 bg-gradient-to-r from-[#080512]/92 via-[#080512]/70 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#080512] via-[#080512]/60 to-transparent" />
-          {/* Linha luminosa no final da imagem em harmonia com a paleta neon */}
-          <div className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-neon-pink to-transparent opacity-85 shadow-[0_0_16px_rgba(236,72,153,0.7)]" />
-        </div>
-        <div className="relative mx-auto w-full max-w-[1800px] px-4 pb-20 pt-16 sm:px-8 xl:px-14">
-          <div className="max-w-xl 2xl:max-w-2xl">
-            <span className="inline-block rounded-full border border-neon-pink px-4 py-1 text-xs font-semibold tracking-[0.2em]">QUEM SOMOS</span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] sm:text-5xl md:text-6xl">
+      {/* Hero limpo (2 colunas sem texto sobre imagem) */}
+      <section className="border-b border-border/60">
+        <div className="mx-auto grid w-full max-w-[1800px] items-center gap-8 px-4 py-12 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:py-16 xl:px-14">
+          <div className="max-w-2xl">
+            <span className="inline-block rounded-full border border-border px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-muted-foreground">QUEM SOMOS</span>
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] sm:text-5xl">
               Sua ideia merece <span className="text-neon">ganhar espaço</span> no mundo digital
             </h1>
-            <p className="mt-5 text-lg text-muted-foreground">
+            <p className="mt-4 text-base text-muted-foreground sm:text-lg">
               A NovaesWeb nasceu com um propósito: transformar ideias em soluções digitais modernas, acessíveis e funcionais.
             </p>
+          </div>
+          <div className="hidden lg:block">
+            <img
+              src={portrait}
+              alt="Imagem de apresentação da marca NovaesWeb"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="aspect-[16/9] w-full rounded-2xl border border-border object-cover object-top"
+            />
           </div>
         </div>
       </section>
 
       {/* Nossa história */}
-      <section className="mx-auto max-w-[1800px] px-4 pb-6 sm:px-8 xl:px-14">
+      <section className="mx-auto max-w-[1800px] px-4 py-12 sm:px-8 xl:px-14">
         <div className="grid gap-6 lg:grid-cols-3">
-          <div className="rounded-2xl border-2 border-neon-pink bg-card p-7 shadow-neon lg:col-span-2">
+          <div className="rounded-2xl border border-border bg-card p-7 lg:col-span-2">
             <h2 className="text-2xl font-bold sm:text-3xl">Mais que sites: criamos o espaço da sua marca na internet</h2>
             <p className="mt-4 text-muted-foreground">
               Somos uma empresa de criação de sites, lojas virtuais, sistemas personalizados e conteúdos digitais. Nosso objetivo é ajudar empreendedores e empresas a fortalecer sua presença na internet, apresentar seus serviços e facilitar o contato com seus clientes.
@@ -97,14 +87,14 @@ function Sobre() {
             <div className="flex items-start gap-4">
               <Target className="h-9 w-9 shrink-0 text-neon-pink" />
               <div>
-                <h3 className="font-display text-xl font-bold text-neon">Missão</h3>
+                <h3 className="font-display text-xl font-bold text-foreground">Missão</h3>
                 <p className="mt-1 text-sm text-muted-foreground">Tornar a tecnologia acessível a todo empreendedor: soluções que simplificam processos, valorizam marcas e criam novas oportunidades de negócio.</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
               <Eye className="h-9 w-9 shrink-0 text-neon-pink" />
               <div>
-                <h3 className="font-display text-xl font-bold text-neon">Visão</h3>
+                <h3 className="font-display text-xl font-bold text-foreground">Visão</h3>
                 <p className="mt-1 text-sm text-muted-foreground">Crescer como uma empresa reconhecida pela criatividade, qualidade e compromisso — acompanhando a evolução de cada negócio.</p>
               </div>
             </div>
@@ -113,13 +103,13 @@ function Sobre() {
       </section>
 
       {/* O que fazemos */}
-      <section className="mx-auto max-w-[1800px] px-4 py-14 sm:px-8 xl:px-14">
-        <div className="text-sm font-semibold tracking-[0.25em] text-neon-pink">O QUE FAZEMOS</div>
-        <h2 className="mt-2 text-4xl font-bold">Tudo o que sua marca precisa, em um só lugar</h2>
+      <section className="mx-auto max-w-[1800px] px-4 py-12 sm:px-8 xl:px-14">
+        <div className="text-xs font-semibold tracking-[0.2em] text-neon-pink">O QUE FAZEMOS</div>
+        <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Tudo o que sua marca precisa, em um só lugar</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {fazemos.map(({ I, t, d }) => (
-            <article key={t} className="rounded-2xl border border-border bg-card p-6 transition hover:border-neon-pink/60 hover:shadow-neon">
-              <I className="h-10 w-10 text-neon-pink" />
+            <article key={t} className="rounded-2xl border border-border bg-card p-6 transition hover:border-neon-pink/50">
+              <I className="h-8 w-8 text-neon-pink" />
               <h3 className="mt-4 text-lg font-semibold">{t}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{d}</p>
             </article>
@@ -128,45 +118,45 @@ function Sobre() {
       </section>
 
       {/* Valores */}
-      <section className="mx-auto max-w-[1800px] px-4 pb-14 sm:px-8 xl:px-14">
-        <div className="text-sm font-semibold tracking-[0.25em] text-neon-pink">NOSSOS VALORES</div>
-        <h2 className="mt-2 text-4xl font-bold">O que move a gente todos os dias</h2>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+      <section className="mx-auto max-w-[1800px] px-4 pb-12 sm:px-8 xl:px-14">
+        <div className="text-xs font-semibold tracking-[0.2em] text-neon-pink">NOSSOS VALORES</div>
+        <h2 className="mt-2 text-3xl font-bold sm:text-4xl">O que move a gente todos os dias</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {valores.map(({ I, t, d }) => (
-            <div key={t} className="rounded-2xl border border-border bg-card/80 p-6 text-center transition hover:shadow-neon">
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-neon-pink/50 bg-neon/10">
-                <I className="h-7 w-7 text-neon-pink" />
+            <div key={t} className="rounded-2xl border border-border bg-card/85 p-5 text-center">
+              <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl border border-border bg-background/60">
+                <I className="h-5 w-5 text-neon-pink" />
               </span>
-              <h3 className="mt-4 font-display text-lg font-bold">{t}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+              <h3 className="mt-3 font-display text-base font-bold">{t}</h3>
+              <p className="mt-1.5 text-xs text-muted-foreground">{d}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Por que escolher */}
-      <section className="mx-auto max-w-[1800px] px-4 pb-14 sm:px-8 xl:px-14">
-        <div className="flex flex-col items-center gap-6 rounded-2xl border-2 border-neon-pink bg-card p-8 text-center shadow-neon md:p-12">
-          <Heart className="h-12 w-12 text-neon-pink" />
-          <h2 className="max-w-3xl text-3xl font-bold sm:text-4xl">Um site bonito é bom. Um site com propósito é melhor.</h2>
-          <p className="max-w-2xl text-lg text-muted-foreground">
+      <section className="mx-auto max-w-[1800px] px-4 pb-12 sm:px-8 xl:px-14">
+        <div className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-card p-8 text-center md:p-10">
+          <Heart className="h-10 w-10 text-neon-pink" />
+          <h2 className="max-w-3xl text-2xl font-bold sm:text-3xl">Um site bonito é bom. Um site com propósito é melhor.</h2>
+          <p className="max-w-2xl text-base text-muted-foreground">
             Seja para apresentar sua empresa, receber pedidos, organizar informações ou divulgar seus produtos, criamos ferramentas práticas para o dia a dia do seu negócio.
           </p>
         </div>
       </section>
 
       {/* CTA final */}
-      <section className="mx-auto max-w-[1800px] px-4 pb-16 sm:px-8 xl:px-14">
-        <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-border bg-card p-7 shadow-neon">
+      <section className="mx-auto max-w-[1800px] px-4 pb-14 sm:px-8 xl:px-14">
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-neon-pink/50 bg-card p-7">
           <div className="flex items-center gap-5">
-            <Rocket className="h-12 w-12 text-neon-pink" />
+            <Rocket className="h-10 w-10 shrink-0 text-neon-pink" />
             <div>
               <h2 className="text-2xl font-bold">Vamos transformar sua ideia em realidade?</h2>
-              <p className="text-muted-foreground">NovaesWeb — Sua marca, seu espaço, sua presença digital. Conte o que você deseja criar.</p>
+              <p className="text-sm text-muted-foreground">NovaesWeb — Sua marca, seu espaço, sua presença digital. Conte o que você deseja criar.</p>
             </div>
           </div>
-          <a href={WHATS} className="flex items-center gap-3 rounded-full bg-neon px-8 py-4 font-semibold shadow-neon">
-            <MessageCircle className="h-5 w-5" /> Falar no WhatsApp <ArrowRight className="h-5 w-5" />
+          <a href={WHATS} className="flex items-center gap-2.5 rounded-full bg-neon px-7 py-3.5 font-semibold text-primary-foreground shadow-neon">
+            <MessageCircle className="h-5 w-5" /> Falar no WhatsApp <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       </section>

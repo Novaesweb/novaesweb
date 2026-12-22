@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import {
-  ArrowRight, Calculator, CheckCircle2, Code2, Globe, Handshake,
+  ArrowRight, CheckCircle2, Code2, Globe, Handshake,
   Scale, ShoppingBag, Sparkles,
 } from "lucide-react";
 import { commercialPlans } from "@/data/commercial-plans";
 import { brl } from "@/data/plans";
 
 const section = "mx-auto max-w-[1800px] px-4 py-12 sm:px-8 xl:px-14";
-const primaryLink = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-neon px-6 py-3 text-center text-sm font-semibold shadow-neon focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-pink";
-const secondaryLink = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-neon-pink px-6 py-3 text-center text-sm font-semibold transition hover:bg-neon-pink/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-pink";
+const primaryLink = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-neon px-6 py-2.5 text-center text-sm font-semibold text-primary-foreground shadow-neon focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-pink";
+const secondaryLink = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border px-5 py-2.5 text-center text-sm font-semibold text-foreground transition hover:border-neon-pink/60 hover:text-neon-pink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-pink";
 
 const services = [
   { Icon: Globe, title: "Sites profissionais", text: "Apresente sua empresa, valorize sua marca e facilite o contato dos clientes." },
@@ -47,11 +47,8 @@ export function ProblemSolutionSection() {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link to="/planos" className={primaryLink}>
+          <Link to="/planos" className={secondaryLink}>
             Ver planos e valores <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </Link>
-          <Link to="/simulador-de-economia" className={secondaryLink}>
-            Simular minha economia <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -102,29 +99,29 @@ export function BusinessHighlight() {
 
   return (
     <section aria-labelledby="plano-destaque-titulo" className={`below-fold-section ${section}`}>
-      <div className="grid overflow-hidden rounded-3xl border border-neon-pink/60 bg-card/90 shadow-neon lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="grid overflow-hidden rounded-3xl border border-neon-pink/40 bg-card lg:grid-cols-[0.9fr_1.1fr]">
         <div className="flex flex-col justify-center p-6 sm:p-8">
           <span className="inline-flex w-fit items-center gap-2 text-xs font-semibold tracking-wider text-neon-pink"><Sparkles className="h-4 w-4" aria-hidden="true" /> DESTAQUE PARA DELIVERY</span>
           <h2 id="plano-destaque-titulo" className="mt-3 text-2xl font-bold sm:text-3xl">Uma estrutura para o seu delivery evoluir</h2>
           <p className="mt-3 max-w-lg text-sm leading-relaxed text-foreground/80">Conheça uma das opções da NovaesWeb para apresentar seus produtos, receber pedidos e gerenciar as informações da sua loja.</p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Quer começar com outra estrutura? Compare os planos e escolha o que faz sentido para o seu momento.</p>
         </div>
-        <article aria-labelledby="business-resumo-titulo" className="border-t border-neon-violet/30 bg-background/50 p-6 sm:p-8 lg:border-l lg:border-t-0">
+        <article aria-labelledby="business-resumo-titulo" className="border-t border-border bg-background/40 p-6 sm:p-8 lg:border-l lg:border-t-0">
           <h3 id="business-resumo-titulo" className="text-xl font-bold">{plan.label}</h3>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
               <p className="text-xs text-muted-foreground">Mensalidade</p>
-              <p className="mt-1 text-3xl font-extrabold text-neon">R$ {brl(plan.monthly)}<span className="text-sm font-medium text-foreground">/mês</span></p>
+              <p className="mt-1 text-3xl font-extrabold text-foreground">R$ {brl(plan.monthly)}<span className="text-sm font-medium text-muted-foreground">/mês</span></p>
               <p className="mt-1 text-xs text-neon-emerald">Ou <strong>R$ {brl(plan.annualTotal ?? 1900)}/ano</strong> (2 meses grátis)</p>
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Criação reduzida</p>
-              <p className="mt-1 text-2xl font-bold text-neon-pink">R$ {brl(plan.setup)}</p>
+              <p className="mt-1 text-2xl font-bold text-foreground">R$ {brl(plan.setup)}</p>
               <p className="text-xs text-muted-foreground">Pagamento único facilitado</p>
             </div>
           </div>
           <ul className="mt-5 space-y-2.5 text-sm">
-            {benefits.map((benefit) => <li key={benefit} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-neon-pink" aria-hidden="true" /><span>{benefit}</span></li>)}
+            {benefits.map((benefit) => <li key={benefit} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" /><span>{benefit}</span></li>)}
           </ul>
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Pedidos aceitos excedentes: R$ {brl(quota.overageOrderPrice ?? 0)} cada. Mensalidade a partir da ativação. Consulte as condições completas.</p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -157,18 +154,19 @@ export function AboutHighlight() {
 export function DecisionHighlights() {
   return (
     <section aria-labelledby="ferramentas-resumo-titulo" className={`below-fold-section ${section}`}>
-      <h2 id="ferramentas-resumo-titulo" className="text-2xl font-bold sm:text-3xl">Ferramentas para ajudar na sua decisão</h2>
-      <div className="mt-6 grid gap-5 md:grid-cols-2">
-        <article className="flex flex-col items-start rounded-2xl border border-border bg-card/85 p-5">
-          <h3 className="inline-flex items-center gap-3 text-lg font-semibold"><Calculator className="h-6 w-6 text-neon-pink" aria-hidden="true" /> Simulador de custos</h3>
-          <p className="mb-5 mt-3 flex-1 text-sm leading-relaxed text-foreground/80">Use os números da sua operação para comparar cenários de custos de delivery. A estimativa depende dos dados informados.</p>
-          <Link to="/simulador-de-economia" className={secondaryLink}>Simular meus custos <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
-        </article>
-        <article className="flex flex-col items-start rounded-2xl border border-border bg-card/85 p-5">
-          <h3 className="inline-flex items-center gap-3 text-lg font-semibold"><Scale className="h-6 w-6 text-neon-pink" aria-hidden="true" /> Compare as possibilidades</h3>
-          <p className="mb-5 mt-3 flex-1 text-sm leading-relaxed text-foreground/80">Entenda as diferenças entre aplicativos, plataformas de link e um site próprio antes de escolher sua estrutura.</p>
-          <Link to="/comparativo" className={secondaryLink}>Comparar soluções <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
-        </article>
+      <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-border bg-card/85 p-6 sm:p-8">
+        <div className="max-w-2xl">
+          <h2 id="ferramentas-resumo-titulo" className="inline-flex items-center gap-3 text-xl font-bold sm:text-2xl">
+            <Scale className="h-6 w-6 shrink-0 text-neon-pink" aria-hidden="true" />
+            Compare as possibilidades para o seu delivery
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-foreground/80">
+            Entenda lado a lado as diferenças entre aplicativos, plataformas de link padronizado e um site próprio antes de escolher sua estrutura.
+          </p>
+        </div>
+        <Link to="/comparativo" className={secondaryLink}>
+          Ver comparativo completo <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

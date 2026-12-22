@@ -210,16 +210,16 @@ describe("estrutura comercial da página de Planos", () => {
 
     expect(commercialWhatsMsg(pro, false, true)).toContain("R$ 158,33/mês");
     expect(commercialWhatsMsg(pro, false, true)).toContain("anuidade de R$ 1.900,00");
-    expect(commercialWhatsMsg(pro, false, true)).toContain("Total para contratar (1º ano): R$ 2.190,00");
+    expect(commercialWhatsMsg(pro, false, true)).toContain("Total para contratar (1º ano): R$ 2.490,00");
 
     expect(commercialWhatsMsg(pro, false, false)).toContain("mensalidade de R$ 190,00");
-    expect(commercialWhatsMsg(pro, false, false)).toContain("total inicial criação + 1ª mensalidade: R$ 480,00");
+    expect(commercialWhatsMsg(pro, false, false)).toContain("total inicial criação + 1ª mensalidade: R$ 780,00");
 
     expect(commercialWhatsMsg(premium, false, true)).toContain("R$ 225,00/mês");
     expect(commercialWhatsMsg(premium, false, true)).toContain("anuidade de R$ 2.700,00");
-    expect(commercialWhatsMsg(premium, false, true)).toContain("Total para contratar (1º ano): R$ 3.190,00");
+    expect(commercialWhatsMsg(premium, false, true)).toContain("Total para contratar (1º ano): R$ 3.590,00");
 
     expect(commercialWhatsMsg(premium, false, false)).toContain("mensalidade de R$ 270,00");
-    expect(commercialWhatsMsg(premium, false, false)).toContain("total inicial criação + 1ª mensalidade: R$ 760,00");
+    expect(commercialWhatsMsg(premium, false, false)).toContain("total inicial criação + 1ª mensalidade: R$ 1.160,00");
   });
 });

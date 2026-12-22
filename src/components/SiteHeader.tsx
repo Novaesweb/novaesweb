@@ -8,13 +8,12 @@ export const WHATS = whatsLink();
 
 const nav: {
   label: string;
-  to: "/" | "/planos" | "/simulador-de-economia" | "/comparativo" | "/quem-somos" | "/servicos" | "/contato";
+  to: "/" | "/planos" | "/comparativo" | "/quem-somos" | "/servicos" | "/contato";
   hash?: string;
 }[] = [
   { label: "Início", to: "/" },
   { label: "Serviços", to: "/servicos" },
   { label: "Planos", to: "/planos" },
-  { label: "Simulador", to: "/simulador-de-economia" },
   { label: "Comparativo", to: "/comparativo" },
   { label: "Quem Somos", to: "/quem-somos" },
   { label: "Contato", to: "/contato" },
@@ -33,7 +32,7 @@ export function SiteHeader({ active }: { active: string }) {
             height={48}
             loading="eager"
             decoding="async"
-            className="h-10 w-10 shrink-0 rounded-full object-cover shadow-neon sm:h-12 sm:w-12"
+            className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-border sm:h-11 sm:w-11"
           />
           <div className="min-w-0 leading-tight">
             <div className="truncate font-display text-xl font-bold sm:text-2xl">
@@ -47,11 +46,11 @@ export function SiteHeader({ active }: { active: string }) {
             <Link
               key={n.label}
               to={n.to}
-              hash={n.hash}
+              {...(n.hash ? { hash: n.hash } : {})}
               className={
                 n.label === active
-                  ? "inline-flex min-h-11 items-center border-b-2 border-neon-pink px-1 font-semibold text-neon-pink"
-                  : "inline-flex min-h-11 items-center px-1 text-foreground/90 transition hover:text-neon-pink"
+                  ? "inline-flex min-h-11 items-center border-b-2 border-neon-pink px-1 font-semibold text-foreground"
+                  : "inline-flex min-h-11 items-center px-1 text-muted-foreground transition hover:text-foreground"
               }
             >
               {n.label}
@@ -64,7 +63,7 @@ export function SiteHeader({ active }: { active: string }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Falar no WhatsApp"
-            className="flex min-h-11 items-center gap-2 rounded-full bg-neon px-3.5 py-2.5 text-sm font-semibold shadow-neon sm:px-5"
+            className="flex min-h-11 items-center gap-2 rounded-full bg-neon px-3.5 py-2.5 text-sm font-semibold text-primary-foreground sm:px-5"
           >
             <MessageCircle className="h-5 w-5" />{" "}
             <span className="hidden sm:inline">Falar no WhatsApp</span>
@@ -92,7 +91,7 @@ export function SiteHeader({ active }: { active: string }) {
             <Link
               key={n.label}
               to={n.to}
-              hash={n.hash}
+              {...(n.hash ? { hash: n.hash } : {})}
               onClick={() => setOpen(false)}
               className={`block border-b border-border/30 py-3 ${
                 n.label === active ? "font-semibold text-neon-pink" : ""

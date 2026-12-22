@@ -4,21 +4,15 @@ export function AnimatedBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden ambient-bg-container"
     >
-      {/* Auroras difusas de luz neon (fundo estático) */}
+      {/* Dois brilhos ambiente sutis para profundidade sem poluir a leitura */}
       <div className="ambient-aurora ambient-aurora-1" />
       <div className="ambient-aurora ambient-aurora-2" />
 
-      {/* Orbes luminosos neon estáticos */}
-      <div className="ambient-orb ambient-orb-1" />
-      <div className="ambient-orb ambient-orb-2" />
-      <div className="ambient-orb ambient-orb-3" />
-      <div className="ambient-orb ambient-orb-4" />
-
-      {/* Malha de pontos digital sutil e estática */}
+      {/* Malha de pontos quase imperceptível */}
       <div className="ambient-grid absolute inset-0" />
 
-      {/* Vinheta suave para garantir legibilidade dos textos */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/15 to-background/45" />
+      {/* Vinheta suave para contraste dos textos */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/25 to-background/60" />
     </div>
   );
 }

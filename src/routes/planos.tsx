@@ -24,7 +24,6 @@ import {
   ShoppingBag,
   MessagesSquare,
   Sparkles,
-  Calculator,
   Scale,
 } from "lucide-react";
 import portrait from "@/assets/portrait-wide.webp";
@@ -75,7 +74,7 @@ const plansJsonLd = {
           "@type": "Offer",
           name: "Novaes Pro",
           description:
-            "Site de delivery com 340 pedidos aceitos/mês incluídos. R$ 290 criação + R$ 190/mês ou R$ 1.900/ano (2 meses grátis). Pedido excedente: R$ 0,20.",
+            "Site de delivery com 340 pedidos aceitos/mês incluídos. R$ 590 criação + R$ 190/mês ou R$ 1.900/ano (2 meses grátis). Pedido excedente: R$ 0,20.",
           price: "190.00",
           priceCurrency: "BRL",
         },
@@ -83,7 +82,7 @@ const plansJsonLd = {
           "@type": "Offer",
           name: "Novaes Premium",
           description:
-            "Site de delivery com 750 pedidos aceitos/mês incluídos. R$ 490 criação + R$ 270/mês ou R$ 2.700/ano (2 meses grátis). Pedido excedente: R$ 0,15.",
+            "Site de delivery com 750 pedidos aceitos/mês incluídos. R$ 890 criação + R$ 270/mês ou R$ 2.700/ano (2 meses grátis). Pedido excedente: R$ 0,15.",
           price: "270.00",
           priceCurrency: "BRL",
         },
@@ -146,77 +145,60 @@ function Planos() {
       </style>
       <SiteHeader active="Planos" />
 
-      <section className="relative overflow-hidden min-h-[520px] md:min-h-[580px] flex flex-col justify-center">
-        <div className="absolute inset-0 w-full overflow-hidden pointer-events-none">
-          <img
-            src={portrait}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full scale-105 object-cover object-[center_20%] opacity-30 blur-2xl"
-          />
-          <img
-            src={portrait}
-            alt="Imagem de apresentação da marca NovaesWeb"
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="hero-portrait absolute inset-0 h-full w-full"
-          />
-          <div className="absolute inset-y-0 left-0 w-full md:w-3/5 bg-gradient-to-r from-[#080512]/92 via-[#080512]/70 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#080512] via-[#080512]/60 to-transparent" />
-          {/* Linha luminosa no final da imagem em harmonia com a paleta neon */}
-          <div className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-neon-pink to-transparent opacity-85 shadow-[0_0_16px_rgba(236,72,153,0.7)]" />
-        </div>
-        <div className="relative mx-auto w-full max-w-[1800px] px-4 pb-16 pt-16 sm:px-8 xl:px-14">
-          <div className="max-w-xl 2xl:max-w-2xl">
-            <span className="inline-block rounded-full border border-neon-pink px-4 py-1 text-xs font-semibold tracking-[0.2em]">
+      <section className="border-b border-border/60">
+        <div className="mx-auto grid w-full max-w-[1800px] items-center gap-8 px-4 py-12 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:py-16 xl:px-14">
+          <div className="max-w-2xl">
+            <span className="inline-block rounded-full border border-border px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-muted-foreground">
               PLANOS OFICIAIS
             </span>
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.08] sm:text-5xl md:text-6xl">
+            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.08] sm:text-5xl">
               Planos que se adaptam ao seu <span className="text-neon">negócio</span>
             </h1>
-            <p className="mt-4 text-lg text-muted-foreground">
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
               Escolha entre o site institucional do Start, os planos Pro e Premium com franquia
-              mensal de pedidos aceitos sem bloqueio de vendas, ou a solução sob medida do
-              Empresarial.
+              mensal de pedidos aceitos sem bloqueio de vendas, ou o Empresarial sob medida.
             </p>
             <div className="mt-6 grid gap-4 text-sm sm:grid-cols-3">
-              {[
-                [Zap, "Sem bloqueio de vendas", "Continue recebendo após a franquia"],
-                [Settings, "Suporte especializado", "Conforme contratação"],
-                [ShieldCheck, "Criação em duas etapas", "Start: saldo antes da publicação"],
-              ].map(([I, a, b]: any) => (
-                <div key={a} className="flex items-center gap-3">
-                  <I className="h-8 w-8 shrink-0 text-neon-pink" />
+              {(
+                [
+                  [Zap, "Sem bloqueio", "Continue vendendo após a franquia"],
+                  [Settings, "Suporte dedicado", "Conforme contratação"],
+                  [ShieldCheck, "Pagamento em 2 etapas", "50% na entrada"],
+                ] as const
+              ).map(([I, a, b]) => (
+                <div key={a} className="flex items-start gap-2.5">
+                  <I className="mt-0.5 h-5 w-5 shrink-0 text-neon-pink" />
                   <div>
-                    <div className="font-semibold">{a}</div>
+                    <div className="font-semibold text-foreground">{a}</div>
                     <div className="text-xs text-muted-foreground">{b}</div>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-          <p className="mt-4 font-display text-lg font-medium text-foreground/85 md:mt-0 md:text-right">
-            Mais que sites, criamos identidade!
-          </p>
+          <div className="hidden lg:block">
+            <img
+              src={portrait}
+              alt="Imagem de apresentação da marca NovaesWeb"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="aspect-[16/9] w-full rounded-2xl border border-border object-cover object-top"
+            />
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1800px] px-4 sm:px-8 xl:px-14">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-y border-neon-pink/50 py-5">
-          <div className="flex items-center gap-3">
-            <Zap aria-hidden="true" className="h-7 w-7 shrink-0 text-neon-pink" />
-            <h2 className="text-xl font-bold">
-              Seu negócio online por um preço mais acessível!
+      <section className="mx-auto max-w-[1800px] px-4 pt-8 sm:px-8 xl:px-14">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card/70 px-5 py-4">
+          <div className="flex items-center gap-2.5">
+            <Zap aria-hidden="true" className="h-5 w-5 shrink-0 text-neon-pink" />
+            <h2 className="text-base font-bold sm:text-lg">
+              Start promocional: de R$ 890 por R$ 630 (economize R$ 260)
             </h2>
           </div>
-          <p className="text-base font-semibold">
-            De R$ 890 por R$ 630. Economize R$ 260 na criação da sua landing page!
-          </p>
-          <p className="w-full text-sm text-muted-foreground">
-            Comece com R$ 315 e pague o restante antes da publicação. Pagamento único, sem
-            mensalidade obrigatória. Suporte recorrente, manutenção, hospedagem recorrente, domínio
-            e extras não incluídos, salvo contratação separada.
+          <p className="text-xs text-muted-foreground sm:text-sm">
+            R$ 315 para iniciar + R$ 315 antes da publicação. Pagamento único, sem mensalidade obrigatória.
           </p>
         </div>
 
@@ -229,19 +211,19 @@ function Planos() {
 
         {/* Card Oficial NOVAES EMPRESARIAL */}
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <article className="flex flex-col justify-between rounded-2xl border-2 border-neon-violet bg-card/90 p-6 shadow-neon lg:col-span-7">
+          <article className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 lg:col-span-7">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <Building2 className="h-10 w-10 shrink-0 text-neon-pink" aria-hidden="true" />
+                  <Building2 className="h-8 w-8 shrink-0 text-neon-pink" aria-hidden="true" />
                   <div>
-                    <span className="text-xs font-semibold tracking-wider text-neon-pink">
+                    <span className="text-xs font-medium tracking-wider text-muted-foreground">
                       SOLUÇÃO CORPORATIVA E ALTO VOLUME
                     </span>
                     <h2 className="text-2xl font-bold">{enterprisePlan.name}</h2>
                   </div>
                 </div>
-                <span className="rounded-full border border-neon-pink bg-neon/15 px-4 py-1.5 font-display text-sm font-bold text-neon-pink">
+                <span className="rounded-full border border-border bg-background/60 px-3.5 py-1 font-display text-xs font-semibold text-foreground">
                   {enterprisePlan.priceLabel}
                 </span>
               </div>
@@ -251,7 +233,7 @@ function Planos() {
               <ul className="mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
                 {enterprisePlan.items.map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-neon-emerald" aria-hidden="true" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -266,17 +248,17 @@ function Planos() {
               <Button
                 asChild
                 variant="outline"
-                className="min-h-11 h-auto whitespace-normal rounded-full border-2 border-neon-pink bg-neon px-6 py-3 font-semibold text-primary-foreground shadow-neon"
+                className="min-h-11 h-auto whitespace-normal rounded-full border border-neon-pink/60 bg-transparent px-6 py-2.5 font-semibold text-foreground hover:bg-neon-pink/10"
               >
                 <a href={enterprisePlan.whatsHref} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="h-5 w-5 shrink-0" />
+                  <MessageCircle className="h-4 w-4 shrink-0" />
                   Solicitar orçamento Empresarial
-                  <ArrowRight className="h-5 w-5 shrink-0" />
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </a>
               </Button>
               <a
                 href="#comparativo-planos"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-neon-violet px-5 py-2.5 text-sm font-semibold hover:border-neon-pink hover:text-neon-pink"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-muted-foreground transition hover:border-foreground/40 hover:text-foreground"
               >
                 Ver detalhes do plano
               </a>
@@ -290,14 +272,16 @@ function Planos() {
                 Estrutura recorrente completa para manter sua loja em operação:
               </p>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {[
-                  [Globe, "Domínio próprio", "(adicional)"],
-                  [Database, "Hospedagem", "inclusa"],
-                  [Palette, "Design", "personalizado"],
-                  [MessageCircle, "Suporte", "via WhatsApp"],
-                  [RefreshCw, "Manutenção", "técnica"],
-                  [Search, "Site otimizado", "para Google"],
-                ].map(([I, a, b]: any) => (
+                {(
+                  [
+                    [Globe, "Domínio próprio", "(adicional)"],
+                    [Database, "Hospedagem", "inclusa"],
+                    [Palette, "Design", "personalizado"],
+                    [MessageCircle, "Suporte", "via WhatsApp"],
+                    [RefreshCw, "Manutenção", "técnica"],
+                    [Search, "Site otimizado", "para Google"],
+                  ] as const
+                ).map(([I, a, b]) => (
                   <div
                     key={a}
                     className="flex flex-col items-center rounded-lg border border-border/60 p-3 text-center text-xs"
@@ -315,41 +299,41 @@ function Planos() {
         {/* 3. SEÇÃO EXPLICATIVA: Seu negócio não precisa parar de vender */}
         <section
           aria-labelledby="continuidade-pedidos-heading"
-          className="mt-10 rounded-3xl border border-neon-violet/50 bg-card/90 p-6 shadow-neon sm:p-10"
+          className="mt-10 rounded-3xl border border-border bg-card/85 p-6 sm:p-8"
         >
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-neon-emerald/60 bg-neon-emerald/15 px-3.5 py-1 text-xs font-semibold tracking-widest text-neon-emerald">
+            <span className="inline-flex items-center gap-2 rounded-full border border-neon-emerald/40 bg-neon-emerald/10 px-3 py-1 text-xs font-semibold tracking-wider text-neon-emerald">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               CONTINUIDADE DO RECEBIMENTO DE PEDIDOS
             </span>
             <h2
               id="continuidade-pedidos-heading"
-              className="mt-4 text-3xl font-extrabold sm:text-4xl"
+              className="mt-4 text-2xl font-extrabold sm:text-3xl"
             >
               {overageSectionCopy.title}
             </h2>
             {overageSectionCopy.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="mt-3 text-base leading-relaxed text-muted-foreground">
+              <p key={paragraph} className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {paragraph}
               </p>
             ))}
           </div>
 
           {/* 3 Benefícios Visuais */}
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
             {overageSectionCopy.benefits.map((b, idx) => {
               const BenefitIcon = benefitIcons[idx] ?? ShieldCheck;
               return (
                 <div
                   key={b.title}
-                  className="flex items-start gap-4 rounded-2xl border border-border bg-background/70 p-5"
+                  className="flex items-start gap-3.5 rounded-2xl border border-border bg-background/50 p-4"
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-neon-emerald/50 bg-neon-emerald/10">
-                    <BenefitIcon className="h-6 w-6 text-neon-emerald" aria-hidden="true" />
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border bg-card">
+                    <BenefitIcon className="h-5 w-5 text-neon-emerald" aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="font-bold text-foreground">{b.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    <h3 className="text-sm font-bold text-foreground">{b.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                       {b.description}
                     </p>
                   </div>
@@ -358,141 +342,128 @@ function Planos() {
             })}
           </div>
 
-          {/* 4. EXEMPLOS DE COBRANÇA */}
-          <div className="mt-10 border-t border-border pt-8">
-            <div className="flex flex-wrap items-end justify-between gap-3">
+          {/* 4. EXEMPLOS DE COBRANÇA E REGRAS (recolhidos para enxugar a leitura) */}
+          <details className="group mt-6 rounded-2xl border border-border bg-background/40 p-5">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-widest text-neon-pink">
-                  EXEMPLOS PRÁTICOS DE COBRANÇA
-                </span>
-                <h3 className="mt-1 text-2xl font-bold">
-                  Como funciona na prática quando sua loja vende além da franquia
+                <h3 className="text-base font-bold text-foreground sm:text-lg">
+                  Ver exemplos práticos de cobrança e regras da franquia
                 </h3>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  Simulações de mês completo para Pro (500 pedidos) e Premium (1.500 pedidos) + regras de contabilização.
+                </p>
               </div>
-              <span className="rounded-full border border-border bg-background/70 px-3.5 py-1 text-xs text-muted-foreground">
-                Simulações de um mês completo, sem condições contratuais especiais
-              </span>
-            </div>
+              <Plus className="h-5 w-5 shrink-0 text-muted-foreground transition group-open:rotate-45" />
+            </summary>
 
-            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            <div className="mt-5 grid gap-5 border-t border-border pt-5 lg:grid-cols-2">
               {overageBillingExamples.map((ex) => (
                 <article
                   key={ex.planId}
-                  className="rounded-2xl border border-neon-violet/40 bg-background/80 p-6"
+                  className="rounded-2xl border border-border bg-card p-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-                    <h4 className="text-lg font-bold text-foreground">{ex.title}</h4>
-                    <span className="rounded-full bg-neon/20 px-3 py-1 text-xs font-semibold text-neon-pink">
-                      Simulação de mês completo
+                    <h4 className="text-base font-bold text-foreground">{ex.title}</h4>
+                    <span className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">
+                      Mês completo
                     </span>
                   </div>
 
                   <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-                    <div className="rounded-xl border border-border/60 bg-card/70 p-3">
-                      <dt className="text-xs text-muted-foreground">Pedidos incluídos</dt>
-                      <dd className="mt-1 font-display text-lg font-bold">
+                    <div className="rounded-xl border border-border/60 bg-background/50 p-3">
+                      <dt className="text-xs text-muted-foreground">Incluídos</dt>
+                      <dd className="mt-1 font-display text-base font-bold">
                         {ex.includedOrders.toLocaleString("pt-BR")}
                       </dd>
                     </div>
-                    <div className="rounded-xl border border-border/60 bg-card/70 p-3">
-                      <dt className="text-xs text-muted-foreground">Pedidos excedentes</dt>
-                      <dd className="mt-1 font-display text-lg font-bold">
+                    <div className="rounded-xl border border-border/60 bg-background/50 p-3">
+                      <dt className="text-xs text-muted-foreground">Excedentes</dt>
+                      <dd className="mt-1 font-display text-base font-bold">
                         {ex.overageOrders.toLocaleString("pt-BR")}
                       </dd>
                     </div>
-                    <div className="rounded-xl border border-border/60 bg-card/70 p-3">
+                    <div className="rounded-xl border border-border/60 bg-background/50 p-3">
                       <dt className="text-xs text-muted-foreground">
-                        Valor em excedentes (R$ {brl(ex.overageUnitPrice)}/un.)
+                        Exced. (R$ {brl(ex.overageUnitPrice)})
                       </dt>
-                      <dd className="mt-1 font-display text-lg font-bold text-neon-pink">
+                      <dd className="mt-1 font-display text-base font-bold text-foreground">
                         R$ {brl(ex.overageTotalCost)}
                       </dd>
                     </div>
-                    <div className="rounded-xl border border-neon-emerald/60 bg-card p-3">
+                    <div className="rounded-xl border border-neon-emerald/40 bg-card p-3">
                       <dt className="text-xs font-semibold text-neon-emerald">Total mensal</dt>
-                      <dd className="mt-1 font-display text-lg font-extrabold text-neon-emerald">
+                      <dd className="mt-1 font-display text-base font-extrabold text-neon-emerald">
                         R$ {brl(ex.totalMonthlyBill)}
                       </dd>
                     </div>
                   </dl>
 
                   <p className="mt-3 text-xs text-muted-foreground">
-                    Memória: Mensalidade base de R$ {brl(ex.baseMonthly)} ({ex.includedOrders}{" "}
-                    pedidos aceitos incluídos) + {ex.overageOrders} pedidos aceitos excedentes × R${" "}
+                    Base R$ {brl(ex.baseMonthly)} ({ex.includedOrders} pedidos) + {ex.overageOrders} × R${" "}
                     {brl(ex.overageUnitPrice)} (R$ {brl(ex.overageTotalCost)}) ={" "}
                     <strong className="text-foreground">R$ {brl(ex.totalMonthlyBill)}</strong>.
                   </p>
                 </article>
               ))}
             </div>
-          </div>
 
-          {/* 5. REGRAS IMPORTANTES DE CONTABILIZAÇÃO E FRANQUIA */}
-          <div className="mt-8 rounded-2xl border border-border bg-background/60 p-6">
-            <h3 className="text-lg font-bold">
-              Regras importantes sobre franquia e pedidos excedentes
-            </h3>
-            <ul className="mt-4 grid gap-2.5 text-sm text-muted-foreground sm:grid-cols-2 lg:grid-cols-3">
-              {orderCountingRules.map((rule) => (
-                <li key={rule} className="flex items-start gap-2.5">
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-neon-emerald"
-                    aria-hidden="true"
-                  />
-                  <span>{rule}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div className="mt-6 border-t border-border pt-5">
+              <h4 className="text-sm font-bold text-foreground">
+                Regras importantes sobre franquia e pedidos excedentes
+              </h4>
+              <ul className="mt-3 grid gap-2 text-xs text-muted-foreground sm:grid-cols-2 lg:grid-cols-3">
+                {orderCountingRules.map((rule) => (
+                  <li key={rule} className="flex items-start gap-2">
+                    <CheckCircle2
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    <span>{rule}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
         </section>
 
-        {/* Banner de Interligação: Simulador de Economia e Comparativo de Canais */}
+        {/* Banner de Interligação: Comparativo de Canais */}
         <section
-          aria-label="Ferramentas interativas de decisão"
-          className="mt-8 rounded-3xl border-2 border-neon-pink/70 bg-card/90 p-6 shadow-neon sm:p-8"
+          aria-label="Comparativo de canais de delivery"
+          className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-8"
         >
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-8">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-neon/20 px-3 py-1 text-xs font-bold tracking-wider text-neon-pink">
-                <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
-                ECONOMIA REAL NO SEU DELIVERY
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-neon-pink">
+                <Scale className="h-3.5 w-3.5" aria-hidden="true" />
+                COMPARATIVO DE CANAIS
               </span>
-              <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
-                Quer saber exatamente quanto seu negócio economiza?
+              <h2 className="mt-2 text-xl font-bold sm:text-2xl">
+                Em dúvida entre aplicativos, plataformas de link ou site próprio?
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Compare as taxas do iFood e outros aplicativos com a mensalidade da NovaesWeb no
-                nosso Simulador de Economia interativo ou veja o comparativo completo com outras
-                plataformas.
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                Veja lado a lado as diferenças de comissão, identidade da marca, franquia de pedidos
+                e implantação com Anota AI, Goomer e marketplaces.
               </p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:justify-end">
-              <Link
-                to="/simulador-de-economia"
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-neon px-6 py-3 font-semibold shadow-neon transition"
-              >
-                <Calculator className="h-5 w-5 shrink-0" aria-hidden="true" />
-                Simular economia agora
-                <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/comparativo"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-neon-violet px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-neon-pink hover:text-neon-pink"
-              >
-                <Scale className="h-4 w-4 shrink-0 text-neon-pink" aria-hidden="true" />
-                Ver comparativo com Anota AI / Goomer
-              </Link>
-            </div>
+            <Link
+              to="/comparativo"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-neon-pink/60 hover:text-neon-pink"
+            >
+              Ver comparativo completo
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
           </div>
         </section>
 
         <div className="mt-8 grid grid-cols-1 gap-6 rounded-2xl border border-border bg-card/80 p-6 sm:grid-cols-2 md:grid-cols-4">
-          {[
-            [BarChart3, "Presença digital", "Apresente seu negócio"],
-            [Settings, "Atualizações", "Conforme contratação"],
-            [Headphones, "Suporte de verdade", "Incluso ou opcional no Start"],
-            [ShieldCheck, "Manutenção técnica", "Pro e Premium"],
-          ].map(([I, a, b]: any) => (
+          {(
+            [
+              [BarChart3, "Presença digital", "Apresente seu negócio"],
+              [Settings, "Atualizações", "Conforme contratação"],
+              [Headphones, "Suporte de verdade", "Incluso ou opcional no Start"],
+              [ShieldCheck, "Manutenção técnica", "Pro e Premium"],
+            ] as const
+          ).map(([I, a, b]) => (
             <div key={a} className="flex items-center gap-4">
               <I className="h-9 w-9 shrink-0 text-neon-pink" />
               <div>
@@ -503,11 +474,10 @@ function Planos() {
           ))}
         </div>
 
-        {/* Tabela Comparativa Completa */}
+        {/* Tabela Comparativa Completa (recolhida por padrão para reduzir altura da página) */}
         <details
           id="comparativo-planos"
           className="group mt-10 rounded-2xl border border-border bg-card p-6"
-          open
         >
           <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-4">
             <div>
@@ -517,7 +487,7 @@ function Planos() {
                 aceitos/mês)
               </p>
             </div>
-            <span className="flex shrink-0 items-center gap-2 rounded-full border-2 border-neon-pink px-4 py-2 text-sm font-semibold">
+            <span className="flex shrink-0 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold text-foreground transition group-hover:border-neon-pink/60">
               <span className="group-open:hidden">Ver comparativo</span>
               <span className="hidden group-open:inline">Fechar</span>
               <Plus className="h-4 w-4 transition group-open:rotate-45" />
@@ -529,17 +499,17 @@ function Planos() {
             Empresarial.
           </p>
           <div
-            className="mt-4 max-w-full overflow-x-auto [contain:inline-size]"
+            className="mt-4 max-w-full overflow-x-auto lg:overflow-visible [contain:inline-size] lg:[contain:none]"
             role="region"
             aria-label="Tabela comparativa dos planos"
             tabIndex={0}
           >
             <table className="w-full min-w-[520px] text-sm">
-              <thead>
+              <thead className="sticky top-[73px] z-10 bg-card">
                 <tr className="border-b border-border text-left">
-                  <th className="py-2">Recurso</th>
+                  <th className="py-3">Recurso</th>
                   {plans.map((p) => (
-                    <th key={p.id} className="py-2 text-center text-neon-pink">
+                    <th key={p.id} className="py-3 text-center text-foreground">
                       {p.label}
                     </th>
                   ))}
@@ -693,12 +663,12 @@ function Planos() {
           </div>
         </section>
 
-        <div className="my-12 flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-2xl border-2 border-neon-pink bg-card p-6 shadow-neon">
+        <div className="my-12 flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-2xl border border-neon-pink/50 bg-card p-6">
           <div className="flex items-center gap-5">
             <img
               src={portrait}
               alt=""
-              className="hidden h-24 w-24 rounded-full object-cover object-[60%_25%] sm:block"
+              className="hidden h-20 w-20 rounded-full object-cover object-[60%_25%] sm:block"
             />
             <div>
               <h3 className="text-2xl font-bold">
@@ -711,10 +681,10 @@ function Planos() {
           </div>
           <a
             href={whatsLink("Olá, NovaesWeb! Gostaria de solicitar um orçamento.")}
-            className="flex items-center gap-3 rounded-full bg-neon px-8 py-4 font-semibold shadow-neon"
+            className="flex items-center gap-2.5 rounded-full bg-neon px-7 py-3.5 font-semibold text-primary-foreground shadow-neon"
           >
             <MessageCircle className="h-5 w-5" /> Solicitar orçamento{" "}
-            <ArrowRight className="h-5 w-5" />
+            <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       </section>
@@ -747,59 +717,67 @@ export function PlanCard({ p }: { p: Plan }) {
   return (
     <article
       id={`plano-${p.id}`}
-      className={`group relative scroll-mt-24 flex flex-col rounded-2xl bg-card/90 p-5 sm:p-7 backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-neon ${
+      className={`group relative scroll-mt-24 flex flex-col rounded-2xl bg-card p-5 sm:p-6 transition duration-200 ${
         isHighlighted
-          ? "border-2 border-neon-pink shadow-neon md:-mt-3"
-          : "border border-border hover:border-neon-pink"
+          ? "border-2 border-neon-pink shadow-neon md:-mt-2"
+          : "border border-border hover:border-border/80"
       }`}
     >
-      {isHighlighted && (
-        <span className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-neon px-3.5 py-1 text-xs font-bold tracking-wider text-primary-foreground shadow-neon">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          DESTAQUE PARA DELIVERY
-        </span>
-      )}
+      <div className="mb-3 min-h-[26px]">
+        {isHighlighted && (
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-neon px-3 py-1 text-[11px] font-bold tracking-wider text-primary-foreground">
+            <Sparkles className="h-3 w-3" aria-hidden="true" />
+            DESTAQUE PARA DELIVERY
+          </span>
+        )}
+      </div>
 
       <div className="flex items-center gap-3">
-        <I className="h-8 w-8 shrink-0 text-neon-pink" />
+        <I className="h-7 w-7 shrink-0 text-neon-pink" />
         <div>
           <h3 className="text-2xl font-bold">{p.name}</h3>
-          <p className="text-xs text-neon-pink">{p.tag}</p>
+          <p className="text-xs text-muted-foreground">{p.tag}</p>
         </div>
       </div>
 
-      {!isOneTime && anchoring && (
-        <div
-          role="group"
-          aria-label={`Ciclo de pagamento do plano ${p.label}`}
-          className="mt-4 grid grid-cols-2 gap-1 rounded-full border border-border bg-background/60 p-1 text-xs"
-        >
-          <button
-            type="button"
-            aria-pressed={billing === "mensal"}
-            onClick={() => setBilling("mensal")}
-            className={`min-h-10 rounded-full px-3 py-1.5 font-semibold transition ${
-              billing === "mensal"
-                ? "bg-neon text-primary-foreground shadow-neon"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
+      <div className="mt-4 min-h-[48px]">
+        {!isOneTime && anchoring ? (
+          <div
+            role="group"
+            aria-label={`Ciclo de pagamento do plano ${p.label}`}
+            className="grid grid-cols-2 gap-1 rounded-full border border-border bg-background/60 p-1 text-xs"
           >
-            Mensal
-          </button>
-          <button
-            type="button"
-            aria-pressed={billing === "anual"}
-            onClick={() => setBilling("anual")}
-            className={`min-h-10 rounded-full px-2.5 py-1.5 font-semibold transition ${
-              billing === "anual"
-                ? "bg-neon text-primary-foreground shadow-neon"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Anual {discountLabel ? `(-${discountLabel}%)` : ""}
-          </button>
-        </div>
-      )}
+            <button
+              type="button"
+              aria-pressed={billing === "mensal"}
+              onClick={() => setBilling("mensal")}
+              className={`min-h-9 rounded-full px-3 py-1 font-semibold transition ${
+                billing === "mensal"
+                  ? "bg-foreground text-background"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Mensal
+            </button>
+            <button
+              type="button"
+              aria-pressed={billing === "anual"}
+              onClick={() => setBilling("anual")}
+              className={`min-h-9 rounded-full px-2.5 py-1 font-semibold transition ${
+                billing === "anual"
+                  ? "bg-foreground text-background"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Anual {discountLabel ? `(-${discountLabel}%)` : ""}
+            </button>
+          </div>
+        ) : (
+          <div className="flex h-11 items-center rounded-full border border-border/60 bg-background/40 px-4 text-xs font-medium text-muted-foreground">
+            Pagamento único · Sem ciclo mensal obrigatório
+          </div>
+        )}
+      </div>
 
       <div className="mt-4 border-b border-border/60 pb-4">
         {isOneTime ? (
@@ -951,8 +929,8 @@ export function PlanCard({ p }: { p: Plan }) {
             key={t}
             aria-pressed={tab === t}
             onClick={() => setTab(t)}
-            className={`min-h-11 h-auto whitespace-normal rounded-full py-1.5 font-semibold transition ${
-              tab === t ? "bg-neon shadow-neon" : "text-muted-foreground"
+            className={`min-h-10 h-auto whitespace-normal rounded-full py-1.5 font-semibold transition ${
+              tab === t ? "bg-foreground/15 text-foreground" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             {t === "inclui" ? "O que inclui" : "Pagamento"}
@@ -963,11 +941,11 @@ export function PlanCard({ p }: { p: Plan }) {
       <div className="mt-4 flex-1">
         {tab === "inclui" ? (
           <>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2 text-sm">
               {items.map((i) => (
-                <li key={i} className="flex items-center gap-3 animate-in fade-in">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-neon-emerald" />
-                  {i}
+                <li key={i} className="flex items-start gap-2.5 animate-in fade-in">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                  <span>{i}</span>
                 </li>
               ))}
             </ul>
@@ -1031,15 +1009,17 @@ export function PlanCard({ p }: { p: Plan }) {
       <div className="mt-5 grid gap-2.5">
         <Button
           asChild
-          variant="outline"
-          className={`h-auto whitespace-normal rounded-full border-2 py-3 ${
-            isOneTime ? "border-neon-pink bg-neon shadow-neon" : "border-neon-violet bg-neon shadow-neon"
+          variant={isHighlighted ? "default" : "outline"}
+          className={`h-auto min-h-11 whitespace-normal rounded-full py-3 font-semibold ${
+            isHighlighted
+              ? "bg-neon text-primary-foreground shadow-neon hover:opacity-95"
+              : "border border-border bg-transparent text-foreground hover:border-neon-pink/60 hover:text-neon-pink"
           }`}
         >
           <a href={whatsLink(planWhatsMsg(p, withSupport, isAnnual))} target="_blank" rel="noopener noreferrer">
             Solicitar orçamento — {p.label}
             {!isOneTime && anchoring ? ` (${isAnnual ? "Anual" : "Mensal"})` : ""}
-            <ArrowRight className="h-5 w-5 shrink-0" />
+            <ArrowRight className="h-4 w-4 shrink-0" />
           </a>
         </Button>
       </div>

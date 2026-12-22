@@ -25,6 +25,6 @@ describe("Página de Comparativo e Dimensões de Mercado", () => {
 
   it("contém FAQs diretas esclarecendo a convivência com marketplaces e regras de franquia", () => {
     expect(comparisonFaqs.length).toBeGreaterThanOrEqual(4);
-    expect(comparisonFaqs[0].q).toContain("iFood");
+    expect(comparisonFaqs[0]?.q).toContain("iFood");
   });
 });

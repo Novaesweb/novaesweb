@@ -86,55 +86,42 @@ function QuemSomos() {
     <div className="min-h-screen overflow-x-hidden">
       <SiteHeader active="Quem Somos" />
 
-      {/* Apresentação */}
-      <section className="relative overflow-hidden min-h-[520px] md:min-h-[580px] flex flex-col justify-center">
-        <div className="absolute inset-0 w-full overflow-hidden pointer-events-none">
-          <img
-            src={portrait}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full scale-105 object-cover object-[center_20%] opacity-30 blur-2xl"
-          />
-          <img
-            src={portrait}
-            alt="Equipe NovaesWeb — Apresentação da marca"
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="hero-portrait absolute inset-0 h-full w-full"
-          />
-          <div className="absolute inset-y-0 left-0 w-full md:w-3/5 bg-gradient-to-r from-[#080512]/92 via-[#080512]/70 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#080512] via-[#080512]/60 to-transparent" />
-          {/* Linha luminosa no final da imagem em harmonia com a paleta neon */}
-          <div className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-neon-pink to-transparent opacity-85 shadow-[0_0_16px_rgba(236,72,153,0.7)]" />
-        </div>
-        <div className="relative mx-auto w-full max-w-[1800px] px-4 pb-16 pt-16 sm:px-8 xl:px-14">
-          <div className="max-w-3xl">
-            <span className="inline-block rounded-full border border-neon-pink px-4 py-1 text-xs font-semibold tracking-[0.2em]">QUEM SOMOS</span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] sm:text-5xl md:text-6xl">
+      {/* Apresentação (2 colunas sem texto sobre imagem) */}
+      <section className="border-b border-border/60">
+        <div className="mx-auto grid w-full max-w-[1800px] items-center gap-8 px-4 py-12 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:py-16 xl:px-14">
+          <div className="max-w-2xl">
+            <span className="inline-block rounded-full border border-border px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-muted-foreground">QUEM SOMOS</span>
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] sm:text-5xl">
               Conheça a <span className="text-neon">NovaesWeb</span>
             </h1>
-            <p className="mt-4 text-lg font-semibold text-neon-pink">
+            <p className="mt-3 text-lg font-semibold text-foreground">
               Tecnologia e soluções digitais para ajudar seu negócio a evoluir.
             </p>
-            <p className="mt-5 text-muted-foreground">
-              A NovaesWeb é uma empresa especializada no desenvolvimento de sites profissionais e soluções digitais para pequenos e médios negócios.
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              A NovaesWeb é especializada no desenvolvimento de sites profissionais e soluções digitais para pequenos e médios negócios — ajudando empreendedores a apresentar produtos, fortalecer a presença digital e organizar processos comerciais.
             </p>
-            <p className="mt-3 text-muted-foreground">
-              Criamos soluções modernas, responsivas e adaptadas às necessidades de diferentes empresas, ajudando empreendedores a apresentar produtos e serviços, fortalecer sua presença digital e organizar processos comerciais.
-            </p>
+          </div>
+          <div className="hidden lg:block">
+            <img
+              src={portrait}
+              alt="Equipe NovaesWeb — Apresentação da marca"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="aspect-[16/9] w-full rounded-2xl border border-border object-cover object-top"
+            />
           </div>
         </div>
       </section>
 
       {/* O que fazemos */}
-      <section className="mx-auto max-w-[1800px] px-4 pb-14 sm:px-8 xl:px-14">
-        <div className="text-sm font-semibold tracking-[0.25em] text-neon-pink">O QUE FAZEMOS</div>
+      <section className="mx-auto max-w-[1800px] px-4 py-12 sm:px-8 xl:px-14">
+        <div className="text-xs font-semibold tracking-[0.2em] text-neon-pink">O QUE FAZEMOS</div>
         <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Soluções digitais para o seu negócio</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {servicos.map(({ I, t, d }) => (
-            <article key={t} className="rounded-2xl border border-border bg-card p-6 transition hover:border-neon-pink/60 hover:shadow-neon">
-              <I className="h-10 w-10 text-neon-pink" />
+            <article key={t} className="rounded-2xl border border-border bg-card p-6 transition hover:border-neon-pink/50">
+              <I className="h-8 w-8 text-neon-pink" />
               <h3 className="mt-4 text-lg font-semibold">{t}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{d}</p>
             </article>
@@ -143,108 +130,105 @@ function QuemSomos() {
       </section>
 
       {/* Nossa missão */}
-      <section className="mx-auto max-w-[1800px] px-4 pb-14 sm:px-8 xl:px-14">
-        <div className="flex flex-col items-center gap-5 rounded-2xl border-2 border-neon-pink bg-card p-8 text-center shadow-neon md:p-12">
-          <Rocket className="h-12 w-12 text-neon-pink" />
-          <div className="text-sm font-semibold tracking-[0.25em] text-neon-pink">NOSSA MISSÃO</div>
-          <h2 className="max-w-3xl text-3xl font-bold sm:text-4xl">Facilitar o acesso à tecnologia</h2>
-          <p className="max-w-2xl text-lg text-muted-foreground">
+      <section className="mx-auto max-w-[1800px] px-4 pb-12 sm:px-8 xl:px-14">
+        <div className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-card p-8 text-center md:p-10">
+          <Rocket className="h-10 w-10 text-neon-pink" />
+          <div className="text-xs font-semibold tracking-[0.2em] text-neon-pink">NOSSA MISSÃO</div>
+          <h2 className="max-w-3xl text-2xl font-bold sm:text-3xl">Facilitar o acesso à tecnologia</h2>
+          <p className="max-w-2xl text-base text-muted-foreground">
             Ajudar negócios a construir uma presença digital profissional, com soluções que acompanham suas necessidades.
           </p>
         </div>
       </section>
 
       {/* Para quem desenvolvemos */}
-      <section className="mx-auto max-w-[1800px] px-4 pb-14 sm:px-8 xl:px-14">
-        <div className="text-sm font-semibold tracking-[0.25em] text-neon-pink">PARA QUEM DESENVOLVEMOS</div>
+      <section className="mx-auto max-w-[1800px] px-4 pb-12 sm:px-8 xl:px-14">
+        <div className="text-xs font-semibold tracking-[0.2em] text-neon-pink">PARA QUEM DESENVOLVEMOS</div>
         <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Empresas de diferentes segmentos</h2>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {segmentos.map(({ I, t }) => (
-            <div key={t} className="flex items-center gap-4 rounded-2xl border border-border bg-card/80 p-5 transition hover:border-neon-pink/60 hover:shadow-neon">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-neon-pink/50 bg-neon/10">
-                <I className="h-6 w-6 text-neon-pink" />
+            <div key={t} className="flex items-center gap-4 rounded-2xl border border-border bg-card/85 p-5">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-border bg-background/60">
+                <I className="h-5 w-5 text-neon-pink" />
               </span>
               <h3 className="font-semibold">{t}</h3>
             </div>
           ))}
-          <div className="flex items-center gap-4 rounded-2xl border-2 border-neon-pink bg-card p-5 shadow-neon sm:col-span-2 lg:col-span-3">
-            <ShieldCheck className="h-10 w-10 shrink-0 text-neon-pink" />
+          <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 sm:col-span-2 lg:col-span-3">
+            <ShieldCheck className="h-7 w-7 shrink-0 text-neon-pink" />
             <p className="font-semibold">
               Entre outros tipos de lojas, empresas e negócios.
             </p>
           </div>
         </div>
-        <p className="mt-6 max-w-3xl text-muted-foreground">
+        <p className="mt-5 max-w-3xl text-sm text-muted-foreground">
           Seu segmento não está na lista? A NovaesWeb também desenvolve soluções para outros tipos de negócios. Entre em contato e descubra as possibilidades para sua empresa.
         </p>
       </section>
 
       {/* Soluções que evoluem */}
-      <section className="mx-auto max-w-[1800px] px-4 pb-14 sm:px-8 xl:px-14">
-        <div className="rounded-2xl border border-border bg-card p-7 shadow-neon sm:p-10">
-          <div className="text-sm font-semibold tracking-[0.25em] text-neon-pink">SOLUÇÕES QUE EVOLUEM COM SUA EMPRESA</div>
-          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Seu site pode crescer junto com o seu negócio</h2>
-          <p className="mt-4 max-w-3xl text-muted-foreground">
+      <section className="mx-auto max-w-[1800px] px-4 pb-12 sm:px-8 xl:px-14">
+        <div className="rounded-2xl border border-border bg-card p-7 sm:p-8">
+          <div className="text-xs font-semibold tracking-[0.2em] text-neon-pink">SOLUÇÕES QUE EVOLUEM COM SUA EMPRESA</div>
+          <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Seu site pode crescer junto com o seu negócio</h2>
+          <p className="mt-4 max-w-3xl text-sm text-muted-foreground sm:text-base">
             Na NovaesWeb, o seu crescimento é parte do nosso sucesso. Cada negócio tem sua história,
             seus desafios e seus objetivos. Por isso, criamos soluções que respeitam sua identidade e
             podem evoluir conforme suas necessidades, com escopo e condições alinhados em cada etapa.
           </p>
-          <p className="mt-4 max-w-3xl text-muted-foreground">
+          <p className="mt-3 max-w-3xl text-sm text-muted-foreground sm:text-base">
             A NovaesWeb desenvolve funcionalidades adicionais, como fidelidade digital, cardápios para TV, relatórios comerciais e cartões-presente. Cada recurso é avaliado conforme a necessidade e a compatibilidade com o seu negócio.
-          </p>
-          <p className="mt-4 text-lg font-semibold text-neon">
-            Temos mais funções para o seu negócio. Consulte as possibilidades disponíveis.
           </p>
         </div>
       </section>
 
       {/* Por que escolher */}
-      <section className="mx-auto max-w-[1800px] px-4 pb-14 sm:px-8 xl:px-14">
-        <div className="text-sm font-semibold tracking-[0.25em] text-neon-pink">POR QUE ESCOLHER A NOVAESWEB?</div>
+      <section className="mx-auto max-w-[1800px] px-4 pb-12 sm:px-8 xl:px-14">
+        <div className="text-xs font-semibold tracking-[0.2em] text-neon-pink">POR QUE ESCOLHER A NOVAESWEB?</div>
         <h2 className="mt-2 text-3xl font-bold sm:text-4xl">O que torna o nosso trabalho diferente</h2>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {diferenciais.map(({ I, t, d }) => (
-            <div key={t} className="rounded-2xl border border-border bg-card/80 p-6 text-center transition hover:shadow-neon">
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-neon-pink/50 bg-neon/10">
-                <I className="h-7 w-7 text-neon-pink" />
+            <div key={t} className="rounded-2xl border border-border bg-card/85 p-5 text-center">
+              <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl border border-border bg-background/60">
+                <I className="h-5 w-5 text-neon-pink" />
               </span>
-              <h3 className="mt-4 font-display text-lg font-bold">{t}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+              <h3 className="mt-3 font-display text-base font-bold">{t}</h3>
+              <p className="mt-1.5 text-xs text-muted-foreground">{d}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Conheça nossos planos */}
-      <section className="mx-auto max-w-[1800px] px-4 pb-14 sm:px-8 xl:px-14">
-        <div className="text-sm font-semibold tracking-[0.25em] text-neon-pink">CONHEÇA NOSSOS PLANOS</div>
+      <section className="mx-auto max-w-[1800px] px-4 pb-12 sm:px-8 xl:px-14">
+        <div className="text-xs font-semibold tracking-[0.2em] text-neon-pink">CONHEÇA NOSSOS PLANOS</div>
         <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Um plano para cada momento do seu negócio</h2>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {planos.map(({ nome, desc }) => (
-            <div key={nome} className="rounded-2xl border border-border bg-card p-6 transition hover:border-neon-pink/60 hover:shadow-neon">
-              <h3 className="font-display text-xl font-bold text-neon">{nome}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{desc}</p>
+            <div key={nome} className="rounded-2xl border border-border bg-card p-5">
+              <h3 className="font-display text-lg font-bold text-foreground">{nome}</h3>
+              <p className="mt-1.5 text-sm text-muted-foreground">{desc}</p>
             </div>
           ))}
         </div>
-        <div className="mt-8">
+        <div className="mt-6">
           <Link
             to="/planos"
-            className="inline-flex items-center gap-3 rounded-full bg-neon px-8 py-4 font-semibold shadow-neon transition hover:gap-4"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition hover:border-neon-pink/60 hover:text-neon-pink"
           >
-            Conhecer nossos planos <ArrowRight className="h-5 w-5" />
+            Conhecer nossos planos <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>
 
       {/* Chamada final */}
-      <section className="mx-auto max-w-[1800px] px-4 pb-16 sm:px-8 xl:px-14">
-        <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-border bg-card p-7 shadow-neon">
+      <section className="mx-auto max-w-[1800px] px-4 pb-14 sm:px-8 xl:px-14">
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-neon-pink/50 bg-card p-7">
           <div className="flex items-center gap-5">
-            <Rocket className="h-12 w-12 text-neon-pink" />
+            <Rocket className="h-10 w-10 shrink-0 text-neon-pink" />
             <div>
               <h2 className="text-2xl font-bold">Vamos transformar suas ideias em soluções digitais?</h2>
-              <p className="text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 Conheça as possibilidades que a NovaesWeb oferece para criar uma presença online profissional e desenvolver ferramentas adequadas ao seu negócio.
               </p>
             </div>
@@ -253,9 +237,9 @@ function QuemSomos() {
             href={whatsLink("Olá, NovaesWeb! Quero solicitar um orçamento para o meu negócio.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-full bg-neon px-8 py-4 font-semibold shadow-neon"
+            className="flex items-center gap-2.5 rounded-full bg-neon px-7 py-3.5 font-semibold text-primary-foreground shadow-neon"
           >
-            <MessageCircle className="h-5 w-5" /> Solicitar orçamento <ArrowRight className="h-5 w-5" />
+            <MessageCircle className="h-5 w-5" /> Solicitar orçamento <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       </section>
