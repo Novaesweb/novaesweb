@@ -33,8 +33,8 @@ export const comparisonDimensions: ComparisonDimension[] = [
       status: "neutro",
     },
     novaesweb: {
-      label: "0% de comissão por venda",
-      description: "Todo o valor faturado no seu cardápio ou site é 100% da sua empresa. Sem cobrança de porcentagem sobre a receita.",
+      label: "Sem porcentagem sobre a venda",
+      description: "O valor de cada pedido fica com a sua empresa. No Pro e no Premium, a NovaesWeb cobra mensalidade, franquia de pedidos aceitos e valor fixo por pedido aceito acima da franquia.",
       status: "bom",
     },
   },
@@ -157,7 +157,7 @@ export const comparisonDimensions: ComparisonDimension[] = [
 export const comparisonFaqs = [
   {
     q: "Devo sair imediatamente do iFood e de outros aplicativos?",
-    a: "Não recomendamos sair abruptamente. Os aplicativos continuam sendo úteis como vitrine de atração de novos clientes. A estratégia mais lucrativa é o modelo combinado: atrair o primeiro pedido pelo app e direcionar a recompra para o seu site próprio com 0% de comissão.",
+    a: "Não recomendamos sair abruptamente. Os aplicativos continuam sendo úteis como vitrine de atração de novos clientes. A estratégia mais lucrativa é o modelo combinado: atrair o primeiro pedido pelo app e direcionar a recompra para o seu site próprio, sem porcentagem sobre o valor da venda.",
   },
   {
     q: "Qual a diferença entre a NovaesWeb e sistemas como Anota AI ou Goomer?",

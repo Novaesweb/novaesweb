@@ -32,12 +32,12 @@ const pageDetails = {
     tag: "Sua empresa no digital.",
     items: [
       "Site institucional (landing page profissional e responsiva)",
-      "Não inclui sistema de pedidos online",
       "Apresentação do estabelecimento",
       "Serviços ou produtos em destaque",
       "Botão para WhatsApp",
       "Informações de contato e redes sociais",
       "SEO básico",
+      "Não inclui sistema de pedidos online",
     ],
     excludes: "Sem sistema de pedidos online, painel administrativo, hospedagem recorrente, manutenção ou alterações mensais incluídas. Suporte recorrente, domínio e serviços extras somente mediante contratação separada.",
     includedModules: [],
@@ -56,20 +56,15 @@ const pageDetails = {
   business: {
     tag: "Seu site com mais autonomia.",
     items: [
+      "Cardápio digital com carrinho e checkout",
+      "Painel para pedidos, produtos, preços e horários",
       "340 pedidos aceitos por mês incluídos (excedente: R$ 0,20 por pedido aceito)",
-      "Até 200 produtos cadastrados",
-      "Até 2 administradores no painel",
+      "Até 200 produtos e 2 administradores no painel",
+      "Hospedagem, suporte e manutenção técnica incluídos",
       "Site profissional responsivo com estrutura ampliada",
       "Integração de contato com WhatsApp",
-      "Painel administrativo básico para o proprietário",
-      "Edição de horários de funcionamento",
-      "Edição de telefone, contatos e redes sociais",
-      "Edição de textos e avisos",
-      "Atualização de banners",
-      "Cadastro e edição de produtos",
-      "Edição de preços e disponibilidade",
-      "Hospedagem incluída",
-      "Suporte técnico e manutenção técnica incluídos",
+      "Acompanhamento do pedido pelo site",
+      "Edição de textos, avisos e banners",
       "Até 4 solicitações de alteração de conteúdo por mês pela NovaesWeb",
     ],
     excludes: "Não inclui gestão financeira, relatórios avançados, automações ou módulos comerciais especializados. Funcionalidades adicionais são contratadas separadamente, conforme compatibilidade e disponibilidade.",
@@ -89,18 +84,13 @@ const pageDetails = {
   premium: {
     tag: "Mais possibilidades de gerenciamento.",
     items: [
+      "Tudo do Pro, com painel administrativo ampliado",
       "750 pedidos aceitos por mês incluídos (excedente: R$ 0,15 por pedido aceito)",
-      "Até 500 produtos cadastrados",
-      "Até 5 administradores no painel",
-      "Todas as funcionalidades do Pro",
-      "Painel administrativo ampliado",
-      "Organização de categorias de produtos",
-      "Gestão de fotos e destaques",
-      "Gerenciamento de tamanhos e opções adicionais de produtos",
-      "Configurações simples de personalização de itens",
+      "Até 500 produtos e 5 administradores no painel",
+      "Categorias, fotos, destaques, tamanhos e adicionais",
+      "Hospedagem, suporte e manutenção técnica incluídos",
+      "Personalização simples de itens",
       "Mais possibilidades de gerenciamento de conteúdo",
-      "Hospedagem incluída",
-      "Suporte técnico e manutenção técnica incluídos",
       "Até 4 solicitações de alteração de conteúdo por mês pela NovaesWeb",
     ],
     excludes: "Os módulos abaixo não estão automaticamente incluídos; são adicionais sujeitos à compatibilidade, disponibilidade e contratação separada.",
@@ -159,7 +149,7 @@ export const commercialWhatsMsg = (plan: CommercialPlan, withSupport = false, is
     return `Olá, NovaesWeb! Tenho interesse no ${plan.label}, com criação de R$ ${brl(plan.setup)}, pagamento único e sem mensalidade obrigatória. ${withSupport && plan.optionalSupportMonthly ? `Quero contratar também o suporte opcional de R$ ${brl(plan.optionalSupportMonthly)} por mês.` : "Somente a criação, sem suporte contratado."} Entendo que o pagamento da criação é de R$ ${brl(plan.setupPayment.upfront)} na contratação e R$ ${brl(plan.setupPayment.remainder)} antes da publicação. Gostaria de conversar sobre a contratação.`;
   }
   if (isAnnual && plan.annualTotal) {
-    return `Olá, NovaesWeb! Tenho interesse no ${plan.label} (Plano Anual com 2 meses grátis), com criação de R$ ${brl(plan.setup)} e anuidade de R$ ${brl(plan.annualTotal)} (equivalente a R$ ${brl(plan.annualMonthly ?? 0)}/mês, economia de R$ ${brl(plan.annualSavings ?? 0)} no ano). Total para contratar (1º ano): R$ ${brl(plan.setup + plan.annualTotal)}. Entendo que estão incluídos ${plan.orderQuota.includedAcceptedOrders} pedidos aceitos/mês e até ${plan.contentRequestsPerMonth} solicitações mensais de alteração de conteúdo. Gostaria de conversar sobre a contratação.`;
+    return `Olá, NovaesWeb! Tenho interesse no ${plan.label} (Plano Anual com 2 meses grátis), com criação de R$ ${brl(plan.setup)} e anuidade de R$ ${brl(plan.annualTotal)} (equivalente a R$ ${brl(plan.annualMonthly ?? 0)}/mês, economia de R$ ${brl(plan.annualSavings ?? 0)} no ano). Total para contratar (1º ano): R$ ${brl(plan.setup + plan.annualTotal)}. Entendo que estão incluídos ${plan.orderQuota.includedAcceptedOrders} pedidos aceitos/mês, com excedente de R$ ${brl(plan.orderQuota.overageOrderPrice ?? 0)} por pedido aceito, e até ${plan.contentRequestsPerMonth} solicitações mensais de alteração de conteúdo. Gostaria de conversar sobre a contratação.`;
   }
   return `Olá, NovaesWeb! Tenho interesse no ${plan.label}, com criação de R$ ${brl(plan.setup)} e mensalidade de R$ ${brl(plan.monthly)} (total inicial criação + 1ª mensalidade: R$ ${brl(plan.setup + plan.monthly)}; ${plan.orderQuota.includedAcceptedOrders} pedidos aceitos/mês incluídos; excedente de R$ ${brl(plan.orderQuota.overageOrderPrice ?? 0)} por pedido aceito). Entendo que estão incluídas até ${plan.contentRequestsPerMonth} solicitações mensais de alteração de conteúdo, não cumulativas e conforme o contrato; módulos adicionais são contratados separadamente. Gostaria de conversar sobre a contratação.`;
 };
@@ -258,6 +248,10 @@ export const plansPageFaqs: [string, string][] = [
   [
     "Se eu mudar de plano, quando a nova franquia passa a valer?",
     "Mudanças de plano passam a valer no mês seguinte, conforme as condições contratuais.",
+  ],
+  [
+    "A NovaesWeb cobra porcentagem sobre cada venda?",
+    "Não. A NovaesWeb não fica com uma porcentagem do valor do pedido. No Pro e no Premium, a cobrança é a mensalidade, com 340 ou 750 pedidos aceitos incluídos. Acima da franquia, cada pedido aceito custa R$ 0,20 no Pro e R$ 0,15 no Premium.",
   ],
   [
     "O plano Novaes Start possui sistema de pedidos online?",

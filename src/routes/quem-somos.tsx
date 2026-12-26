@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import portrait from "@/assets/portrait-wide.webp";
 import { whatsLink } from "@/data/plans";
+import { SITE_URL } from "@/data/site";
 
 const quemSomosJsonLd = {
   "@context": "https://schema.org",
@@ -15,17 +16,17 @@ const quemSomosJsonLd = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.com.br/" },
-        { "@type": "ListItem", position: 2, name: "Quem Somos", item: "https://novaesweb.com.br/quem-somos" },
+        { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.site/" },
+        { "@type": "ListItem", position: 2, name: "Quem Somos", item: "https://novaesweb.site/quem-somos" },
       ],
     },
     {
       "@type": "AboutPage",
       name: "Quem Somos — NovaesWeb",
-      url: "https://novaesweb.com.br/quem-somos",
+      url: "https://novaesweb.site/quem-somos",
       description:
         "Conheça a NovaesWeb: empresa especializada em sites profissionais, catálogos digitais e sistemas sob medida.",
-      mainEntity: { "@id": "https://novaesweb.com.br/#organization" },
+      mainEntity: { "@id": "https://novaesweb.site/#organization" },
     },
   ],
 };
@@ -38,10 +39,10 @@ export const Route = createFileRoute("/quem-somos")({
       { property: "og:title", content: "Quem Somos — NovaesWeb" },
       { property: "og:description", content: "Tecnologia e soluções digitais para ajudar seu negócio a evoluir." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://novaesweb.com.br/quem-somos" },
+      { property: "og:url", content: "https://novaesweb.site/quem-somos" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://novaesweb.com.br/quem-somos" }],
+    links: [{ rel: "canonical", href: "https://novaesweb.site/quem-somos" }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(quemSomosJsonLd) }],
   }),
   component: QuemSomos,
@@ -78,7 +79,7 @@ const planos = [
   { nome: "Novaes Start", desc: "Para colocar sua empresa no digital com uma página profissional." },
   { nome: "Novaes Pro", desc: "Para quem precisa de mais autonomia e recursos de gestão." },
   { nome: "Novaes Premium", desc: "Mais recursos para gerenciar a loja e acompanhar resultados." },
-  { nome: "Personalizado", desc: "Para projetos sob medida, com escopo definido junto com você." },
+  { nome: "Novaes Empresarial", desc: "Para redes, alto volume ou projetos sob medida, com condições definidas em proposta." },
 ];
 
 function QuemSomos() {
@@ -100,6 +101,20 @@ function QuemSomos() {
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
               A NovaesWeb é especializada no desenvolvimento de sites profissionais e soluções digitais para pequenos e médios negócios — ajudando empreendedores a apresentar produtos, fortalecer a presença digital e organizar processos comerciais.
             </p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-border bg-card/80 p-4">
+                <p className="text-xs font-semibold tracking-wide text-neon-pink">ATENDIMENTO</p>
+                <p className="mt-1 text-sm text-foreground">Segunda a sexta, 9h às 18h (Brasília)</p>
+                <p className="mt-1 text-sm text-muted-foreground">Conversa humana pelo WhatsApp, com proposta alinhada antes da contratação.</p>
+              </div>
+              <div className="rounded-2xl border border-border bg-card/80 p-4">
+                <p className="text-xs font-semibold tracking-wide text-neon-pink">CONTATO</p>
+                <a href={whatsLink()} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-foreground hover:text-neon-pink">
+                  WhatsApp +55 51 99118-9293
+                </a>
+                <p className="text-sm text-muted-foreground">{SITE_URL.replace("https://", "")}</p>
+              </div>
+            </div>
           </div>
           <div className="hidden lg:block">
             <img

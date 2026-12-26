@@ -16,14 +16,14 @@ const servicosJsonLd = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.com.br/" },
-        { "@type": "ListItem", position: 2, name: "Serviços", item: "https://novaesweb.com.br/servicos" },
+        { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.site/" },
+        { "@type": "ListItem", position: 2, name: "Serviços", item: "https://novaesweb.site/servicos" },
       ],
     },
     {
       "@type": "Service",
       name: "Criação de Sites, Delivery e Sistemas Personalizados",
-      provider: { "@id": "https://novaesweb.com.br/#organization" },
+      provider: { "@id": "https://novaesweb.site/#organization" },
       areaServed: "BR",
       serviceType: [
         "Sites Profissionais",
@@ -32,7 +32,7 @@ const servicosJsonLd = {
         "Identidade Visual",
         "Redes Sociais e Integração WhatsApp API",
       ],
-      url: "https://novaesweb.com.br/servicos",
+      url: "https://novaesweb.site/servicos",
     },
   ],
 };
@@ -44,10 +44,10 @@ export const Route = createFileRoute("/servicos")({
       { name: "description", content: "Conheça os serviços da NovaesWeb: sites profissionais, cardápios digitais, sistemas personalizados, identidade visual e conteúdo para redes sociais." },
       { property: "og:title", content: "Serviços — NovaesWeb" },
       { property: "og:description", content: "Soluções digitais para sua marca e sua operação, com escopo definido para cada projeto." },
-      { property: "og:url", content: "https://novaesweb.com.br/servicos" },
+      { property: "og:url", content: "https://novaesweb.site/servicos" },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "https://novaesweb.com.br/servicos" }],
+    links: [{ rel: "canonical", href: "https://novaesweb.site/servicos" }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(servicosJsonLd) }],
   }),
   component: Servicos,

@@ -15,7 +15,7 @@ describe("Página de Comparativo e Dimensões de Mercado", () => {
 
     const comissao = comparisonDimensions.find((d) => d.title.includes("Comissão"));
     expect(comissao).toBeDefined();
-    expect(comissao?.novaesweb.label).toContain("0%");
+    expect(comissao?.novaesweb.label).toContain("Sem porcentagem");
     expect(comissao?.marketplaces.label).toContain("12%");
 
     const marca = comparisonDimensions.find((d) => d.title.includes("marca"));

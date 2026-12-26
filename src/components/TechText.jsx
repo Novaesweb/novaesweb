@@ -194,9 +194,9 @@ const TechText = ({
         c.globalCompositeOperation = "source-over";
       } else {
         const gradient = c.createLinearGradient(view.left, 0, view.right, 0);
-        gradient.addColorStop(0, "#a78bfa");
-        gradient.addColorStop(0.5, "#f87171");
-        gradient.addColorStop(1, "#f472b6");
+        gradient.addColorStop(0, "#6d28d9");
+        gradient.addColorStop(0.5, "#be185d");
+        gradient.addColorStop(1, "#c026d3");
         c.fillStyle = gradient;
         c.fillText(glyph.char, glyph.x, view.baseline);
       }

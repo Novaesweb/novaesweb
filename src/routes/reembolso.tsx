@@ -8,11 +8,11 @@ export const Route = createFileRoute("/reembolso")({
       { name: "description", content: "Orientações para cancelar serviços NovaesWeb, solicitar restituição e exercer direitos previstos no Código de Defesa do Consumidor." },
       { property: "og:title", content: "Cancelamento e Reembolso — NovaesWeb" },
       { property: "og:description", content: "Cancelamento, restituição e direito de arrependimento quando aplicável." },
-      { property: "og:url", content: "https://novaesweb.com.br/reembolso" },
+      { property: "og:url", content: "https://novaesweb.site/reembolso" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://novaesweb.com.br/reembolso" }],
+    links: [{ rel: "canonical", href: "https://novaesweb.site/reembolso" }],
   }),
   component: () => <LegalPage id="reembolso" />,
 });

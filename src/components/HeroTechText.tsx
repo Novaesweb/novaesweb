@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import TechText from "./TechText";
 
-const lines = ["O seu crescimento", "é parte do nosso sucesso."];
+const lines = ["Seu site profissional", "pronto para vender."];
 
 export function HeroTechText() {
   const [animate, setAnimate] = useState(false);
@@ -32,7 +32,7 @@ export function HeroTechText() {
   return (
     <h1 className="hero-tech-heading mt-5">
       <span className={animate ? "sr-only" : "hero-tech-static"}>
-        O seu crescimento é parte do nosso sucesso.
+        Seu site profissional, pronto para vender.
       </span>
       {animate && (
         <span className="hero-tech-lines" aria-hidden="true">
@@ -46,7 +46,7 @@ export function HeroTechText() {
                 introDuration={0.9}
                 reveal="none"
                 specks={0}
-                accentColor="#f472b6"
+                accentColor="#c026d3"
                 clickKick={false}
                 draggable={false}
                 selection={false}

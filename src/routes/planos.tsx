@@ -52,14 +52,14 @@ const plansJsonLd = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.com.br/" },
-        { "@type": "ListItem", position: 2, name: "Planos", item: "https://novaesweb.com.br/planos" },
+        { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.site/" },
+        { "@type": "ListItem", position: 2, name: "Planos", item: "https://novaesweb.site/planos" },
       ],
     },
     {
       "@type": "OfferCatalog",
       name: "Planos Comerciais NovaesWeb",
-      url: "https://novaesweb.com.br/planos",
+      url: "https://novaesweb.site/planos",
       description:
         "Planos de criação de site institucional, delivery com franquia de pedidos sem bloqueio e soluções sob medida.",
       itemListElement: [
@@ -118,10 +118,10 @@ export const Route = createFileRoute("/planos")({
           "Conheça os planos Start, Pro, Premium e Empresarial da NovaesWeb, com franquia de pedidos aceitos e continuidade sem bloqueio de vendas.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://novaesweb.com.br/planos" },
+      { property: "og:url", content: "https://novaesweb.site/planos" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://novaesweb.com.br/planos" }],
+    links: [{ rel: "canonical", href: "https://novaesweb.site/planos" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -199,6 +199,7 @@ function Planos() {
           </div>
           <p className="text-xs text-muted-foreground sm:text-sm">
             R$ 315 para iniciar + R$ 315 antes da publicação. Pagamento único, sem mensalidade obrigatória.
+            O Pro tem criação menor porque inclui mensalidade do sistema de pedidos.
           </p>
         </div>
 
@@ -494,9 +495,7 @@ function Planos() {
             </span>
           </summary>
           <p className="mt-4 text-xs text-muted-foreground">
-            Painéis e recursos de gerenciamento: disponibilidade sob consulta, conforme validação
-            para o projeto contratado. Para volumes personalizados, consulte o plano Novaes
-            Empresarial.
+            Para volumes personalizados, consulte o plano Novaes Empresarial.
           </p>
           <div
             className="mt-4 max-w-full overflow-x-auto lg:overflow-visible [contain:inline-size] lg:[contain:none]"
@@ -548,13 +547,15 @@ function Planos() {
           </div>
         </details>
 
-        <section
-          className="mt-8 border-y border-border py-6"
-          aria-labelledby="content-rules-heading"
+        <details
+          className="group mt-8 rounded-2xl border border-border bg-card p-6"
         >
-          <h2 id="content-rules-heading" className="text-2xl font-bold">
-            Alterações de conteúdo: clareza em cada mês
-          </h2>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+            <h2 id="content-rules-heading" className="text-2xl font-bold">
+              Alterações de conteúdo: clareza em cada mês
+            </h2>
+            <Plus className="h-5 w-5 shrink-0 text-muted-foreground transition group-open:rotate-45" />
+          </summary>
           <ul className="mt-4 space-y-3 text-sm leading-6 text-muted-foreground">
             <li>
               Pro e Premium incluem até{" "}
@@ -583,7 +584,7 @@ function Planos() {
             )}
             <li>Os limites exatos de complexidade e prazo de atendimento devem constar no contrato.</li>
           </ul>
-        </section>
+        </details>
 
         <AddonHighlights />
 
@@ -606,7 +607,8 @@ function Planos() {
               </li>
               <li>• Pedidos aceitos excedentes são apurados e cobrados no mês seguinte.</li>
               <li>
-                • Prazos estimados, contados após o recebimento dos materiais e informações.
+                • Prazos estimados após o recebimento dos materiais: Start 2 a 4 dias úteis, Pro 5 a
+                8 e Premium 10 a 15.
               </li>
             </ul>
           </div>
@@ -783,8 +785,8 @@ export function PlanCard({ p }: { p: Plan }) {
         {isOneTime ? (
           <>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-base font-bold text-white">R$</span>
-              <span className="font-display text-4xl font-extrabold text-white">{brl(p.setup)}</span>
+              <span className="text-base font-bold text-foreground">R$</span>
+              <span className="font-display text-4xl font-extrabold text-foreground">{brl(p.setup)}</span>
               <span className="text-xs text-muted-foreground">criação única</span>
             </div>
             <p className="mt-1 text-xs font-semibold text-neon-emerald">
@@ -802,10 +804,10 @@ export function PlanCard({ p }: { p: Plan }) {
               </span>
             </div>
             <div className="mt-1.5 flex items-baseline gap-1.5">
-              <span className="text-base font-bold text-white">R$</span>
+              <span className="text-base font-bold text-foreground">R$</span>
               <span
                 data-testid={`price-main-${p.id}`}
-                className="font-display text-4xl font-extrabold text-white"
+                className="font-display text-4xl font-extrabold text-foreground"
               >
                 {brl(anchoring.equivalentMonthly)}
               </span>
@@ -816,7 +818,7 @@ export function PlanCard({ p }: { p: Plan }) {
               className="mt-1 text-xs leading-relaxed text-muted-foreground"
             >
               Total de{" "}
-              <strong className="font-semibold text-white">
+              <strong className="font-semibold text-foreground">
                 R$ {brl(anchoring.annualTotal)}
               </strong>{" "}
               cobrado anualmente (12 meses)
@@ -828,10 +830,10 @@ export function PlanCard({ p }: { p: Plan }) {
         ) : (
           <>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-base font-bold text-white">R$</span>
+              <span className="text-base font-bold text-foreground">R$</span>
               <span
                 data-testid={`price-main-${p.id}`}
-                className="font-display text-4xl font-extrabold text-white"
+                className="font-display text-4xl font-extrabold text-foreground"
               >
                 {brl(p.monthly)}
               </span>
@@ -852,6 +854,9 @@ export function PlanCard({ p }: { p: Plan }) {
             )}
           </>
         )}
+        <p className="mt-2 text-xs text-muted-foreground">
+          Prazo estimado: {p.deadline}, após o recebimento dos materiais.
+        </p>
       </div>
 
       {/* Destaque visual das regras de pedidos aceitos e continuidade */}
@@ -896,12 +901,6 @@ export function PlanCard({ p }: { p: Plan }) {
         )}
       </details>
 
-      {!isOneTime && (
-        <p className="mt-2 text-xs leading-5 text-muted-foreground">
-          Painel e recursos de gerenciamento: disponibilidade sob consulta, conforme validação para
-          o seu projeto.
-        </p>
-      )}
 
       {p.optionalSupportMonthly !== null && (
         <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3 text-sm">

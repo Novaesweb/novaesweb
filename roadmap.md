@@ -1,5 +1,20 @@
 # Roadmap — NovaesWeb
 
+## SEO, oferta e consistência comercial — 25/12/2026
+- [x] Canonical, Open Graph, sitemap e robots apontam para https://novaesweb.site.
+- [x] Hero da página inicial com oferta, preço de entrada e CTA antes da foto no celular.
+- [x] Pagamento unificado: Start paga o restante antes da publicação; Pro e Premium, na entrega.
+- [x] Plano sob medida unificado como Novaes Empresarial em Planos, Quem Somos, Contato e Termos.
+- [x] Cards de Pro e Premium mostram cardápio, checkout e painel; aviso “disponibilidade sob consulta” saiu dos cards.
+- [x] `/sobre` redireciona para `/quem-somos`. Quem Somos mostra WhatsApp e o domínio oficial.
+- [x] README atualizado. Alterações locais, sem envio ao GitHub nesta rodada.
+- [ ] Identificação legal (nome/razão social, CNPJ e cidade) — depende dos dados da responsável.
+- [ ] Demos em subdomínio da marca e substituição do site antigo em novaesweb.vercel.app — depende de publicação.
+- [x] Imagem de compartilhamento, mockup de Sites e cartão de Identidade Visual atualizados para novaesweb.site e o menu Planos.
+- [x] Cards de Planos mostram o prazo estimado de cada criação.
+- [x] Destaque do Pro na página inicial começa por cardápio, checkout e painel.
+- [ ] Antiabuso completo, retenção dos leads e Analytics — dependem de definição operacional e aprovação.
+
 ## Página Quem Somos — 24/10
 - [x] Criar a página /quem-somos (apresentação, o que fazemos, missão, segmentos, soluções, diferenciais, resumo dos 4 planos e chamada de orçamento) e colocar "Quem Somos" no menu do topo e do celular.
 - [x] Conferir no navegador no computador e no celular: página renderiza, link do menu funciona, sem corte lateral; 99 testes passaram.

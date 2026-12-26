@@ -34,10 +34,10 @@ const homeJsonLd = {
     {
       "@type": "ProfessionalService",
       name: "NovaesWeb — Criação de Sites e Delivery",
-      url: "https://novaesweb.com.br",
-      logo: "https://novaesweb.com.br/favicon.png",
-      image: "https://novaesweb.com.br/favicon.png",
-      description: "Criação de sites profissionais para delivery sem comissão, cardápios digitais para WhatsApp e sistemas sob medida.",
+      url: "https://novaesweb.site",
+      logo: "https://novaesweb.site/favicon.png",
+      image: "https://novaesweb.site/og-image.jpg",
+      description: "Criação de sites profissionais para delivery sem porcentagem sobre a venda, cardápios digitais para WhatsApp e sistemas sob medida.",
       priceRange: "$$",
       address: {
         "@type": "PostalAddress",
@@ -51,29 +51,29 @@ const homeJsonLd = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "NovaesWeb — Sites, Delivery e Sistemas Personalizados" },
+      { title: "NovaesWeb — Sites, Delivery e Sistemas Sob Medida" },
       {
         name: "description",
         content:
-          "Criamos sites profissionais, lojas virtuais, cardápios digitais e sistemas sob medida para fortalecer sua marca e apoiar a evolução do seu negócio.",
+          "Sites profissionais a partir de R$ 630 e delivery próprio sem porcentagem sobre a venda. Cardápio digital, painel e sistemas sob medida para o seu negócio.",
       },
       {
         name: "keywords",
         content:
           "site para delivery, cardapio digital whatsapp, site sem comissao, criacao de sites, novaesweb, sistema para restaurante, delivery proprio",
       },
-      { property: "og:title", content: "NovaesWeb — O seu crescimento é parte do nosso sucesso" },
+      { property: "og:title", content: "NovaesWeb — Seu site profissional, pronto para vender" },
       {
         property: "og:description",
         content:
-          "Sites, lojas virtuais e sistemas personalizados para fortalecer sua marca, facilitar sua operação e evoluir com o seu negócio.",
+          "Sites a partir de R$ 630 e delivery próprio sem porcentagem sobre a venda. Fale no WhatsApp e receba uma proposta alinhada ao seu negócio.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://novaesweb.com.br/" },
+      { property: "og:url", content: "https://novaesweb.site/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "canonical", href: "https://novaesweb.com.br/" },
+      { rel: "canonical", href: "https://novaesweb.site/" },
       { rel: "preload", as: "image", href: portrait, fetchPriority: "high" },
     ],
     scripts: [
@@ -129,36 +129,28 @@ function Index() {
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 h-full w-full scale-105 object-cover object-[center_20%] opacity-30 blur-2xl"
+            className="absolute inset-0 h-full w-full scale-105 object-cover object-[center_20%] opacity-15 blur-2xl"
           />
-          <div className="absolute inset-y-0 left-0 w-full lg:w-3/5 bg-gradient-to-r from-surface-deep/92 via-surface-deep/70 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-surface-deep via-surface-deep/60 to-transparent" />
+          <div className="absolute inset-y-0 left-0 w-full lg:w-3/5 bg-gradient-to-r from-background/95 via-background/80 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background via-background/70 to-transparent" />
           {/* Divisor sutil no final do hero */}
           <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-neon-pink/40 to-transparent" />
         </div>
         <div className="relative mx-auto w-full max-w-[1800px] px-4 py-10 sm:px-8 lg:grid lg:grid-cols-[minmax(0,430px)_minmax(0,1fr)] lg:items-center lg:gap-4 lg:py-12 xl:grid-cols-[minmax(0,580px)_minmax(0,1fr)] xl:gap-4 xl:pl-10 xl:pr-6 2xl:grid-cols-[minmax(0,600px)_minmax(0,1fr)] 2xl:pr-10">
           <div data-testid="hero-text-column" className="mx-auto w-full max-w-2xl lg:mx-0 lg:max-w-none">
             <span className="inline-block text-xs font-semibold tracking-[0.2em] text-neon-pink">
-              SITES E SISTEMAS SOB MEDIDA
+              SITES E DELIVERY SEM PORCENTAGEM
             </span>
             <HeroTechText />
             <p className="mt-5 text-lg leading-relaxed text-foreground/85">
-              Criamos sites, lojas virtuais e sistemas personalizados para fortalecer sua marca,
-              facilitar sua operação e acompanhar a evolução do seu negócio.
+              Criamos o site da sua empresa e, se você vende pelo delivery, o cardápio com pedidos
+              próprios — sem porcentagem sobre o valor da venda. Start a partir de R$ 630, pagamento único.
             </p>
-            <img
-              src={portrait}
-              alt="Imagem de apresentação da marca NovaesWeb"
-              width={1376}
-              height={768}
-              className="mt-6 h-auto w-full rounded-2xl border border-border object-cover lg:hidden"
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-            />
             <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
               <a
                 href={WHATS}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex min-h-11 w-full items-center justify-center gap-2.5 rounded-full bg-neon px-6 py-3.5 font-semibold text-primary-foreground shadow-neon sm:w-auto"
               >
                 <MessageCircle className="h-5 w-5" /> Solicitar orçamento <ArrowRight className="h-4 w-4" />
@@ -170,6 +162,19 @@ function Index() {
                 Ver projetos funcionando <ArrowRight className="h-4 w-4" />
               </a>
             </div>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Pro para delivery: criação R$ 590 + R$ 190/mês, com 340 pedidos aceitos incluídos. Atendimento de seg. a sex., 9h às 18h.
+            </p>
+            <img
+              src={portrait}
+              alt="Imagem de apresentação da marca NovaesWeb"
+              width={1376}
+              height={768}
+              className="mt-6 h-auto w-full rounded-2xl border border-border object-cover lg:hidden"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
           <div data-testid="hero-media-column" className="hidden lg:flex lg:flex-col lg:items-end">
             <p className="mb-3 self-start font-display text-base font-medium text-foreground/85 xl:text-lg">

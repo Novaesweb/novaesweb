@@ -32,7 +32,7 @@ export const Route = createFileRoute("/comparativo")({
       {
         name: "description",
         content:
-          "Descubra as diferenças reais entre vender por marketplaces (iFood, 99Food), links genéricos (Anota AI, Goomer) e ter seu próprio site profissional com 0% de comissão na NovaesWeb.",
+          "Descubra as diferenças reais entre vender por marketplaces (iFood, 99Food), links genéricos (Anota AI, Goomer) e ter seu próprio site profissional sem porcentagem sobre a venda na NovaesWeb.",
       },
       {
         name: "keywords",
@@ -49,10 +49,10 @@ export const Route = createFileRoute("/comparativo")({
           "Compare comissão, marca própria, fidelização de clientes e suporte. Veja por que ter seu site próprio é o caminho mais lucrativo.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://novaesweb.com.br/comparativo" },
+      { property: "og:url", content: "https://novaesweb.site/comparativo" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://novaesweb.com.br/comparativo" }],
+    links: [{ rel: "canonical", href: "https://novaesweb.site/comparativo" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -62,8 +62,8 @@ export const Route = createFileRoute("/comparativo")({
             {
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.com.br/" },
-                { "@type": "ListItem", position: 2, name: "Comparativo", item: "https://novaesweb.com.br/comparativo" },
+                { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.site/" },
+                { "@type": "ListItem", position: 2, name: "Comparativo", item: "https://novaesweb.site/comparativo" },
               ],
             },
             {
@@ -71,7 +71,7 @@ export const Route = createFileRoute("/comparativo")({
               name: "Comparativo de Canais de Delivery — NovaesWeb",
               description:
                 "Comparativo transparente entre aplicativos de delivery, plataformas de link e site próprio NovaesWeb.",
-              url: "https://novaesweb.com.br/comparativo",
+              url: "https://novaesweb.site/comparativo",
               mainEntity: {
                 "@type": "FAQPage",
                 mainEntity: comparisonFaqs.map((faq) => ({
@@ -94,7 +94,7 @@ export const Route = createFileRoute("/comparativo")({
 
 export function ComparativoPage() {
   const whatsMsg = whatsLink(
-    "Olá, NovaesWeb! Vi o comparativo no site e gostaria de saber mais sobre ter meu site próprio sem comissão sobre as vendas.",
+    "Olá, NovaesWeb! Vi o comparativo no site e gostaria de saber mais sobre ter meu site próprio sem porcentagem sobre as vendas.",
   );
 
   return (
@@ -149,7 +149,7 @@ export function ComparativoPage() {
               </span>
               <h2 className="mt-1 text-lg font-bold text-foreground">Site Próprio NovaesWeb</h2>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                <strong>0% de comissão por venda</strong>, site feito sob medida com a sua marca,
+                <strong>Sem porcentagem sobre a venda</strong>, site feito sob medida com a sua marca,
                 franquia de pedidos sem bloqueio e equipe que entrega pronto para faturar.
               </p>
             </div>
@@ -289,10 +289,11 @@ export function ComparativoPage() {
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-neon/15 text-neon-pink">
                 <Zap className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 text-base font-bold">Zero comissão por venda</h3>
+              <h3 className="mt-4 text-base font-bold">Sem porcentagem sobre a venda</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                Toda venda no seu site é sua. O dinheiro cai no seu Pix ou conta sem intermediários
-                mordendo de 12% a 27% do faturamento.
+                O valor do pedido fica com o seu negócio. A NovaesWeb não fica com 12% a 27% do
+                faturamento. No Pro e no Premium, a cobrança é a mensalidade e, acima da franquia,
+                o valor fixo por pedido aceito.
               </p>
             </div>
 

@@ -11,8 +11,8 @@ export function AnimatedBackground() {
       {/* Malha de pontos quase imperceptível */}
       <div className="ambient-grid absolute inset-0" />
 
-      {/* Vinheta suave para contraste dos textos */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/25 to-background/60" />
+      {/* Véu claro no rodapé para o texto continuar legível sobre o detalhe do fundo */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/70" />
     </div>
   );
 }

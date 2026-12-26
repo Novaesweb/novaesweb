@@ -10,7 +10,7 @@ export const interesses = [
   "Novaes Start",
   "Novaes Pro",
   "Novaes Premium",
-  "Novaes Empresarial / Personalizado",
+  "Novaes Empresarial",
   "Integração WhatsApp API",
   "Ainda não sei",
 ];
@@ -42,6 +42,7 @@ export function LeadForm() {
   });
   const [erro, setErro] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "ok">("idle");
+  const [empresa, setEmpresa] = useState("");
 
   function syncFieldValidity(key: FieldKey, el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) {
     let isInvalid = false;
@@ -69,6 +70,18 @@ export function LeadForm() {
       return setErro(firstIssue?.message ?? "Confira os campos");
     }
     setInvalidFields({ nome: false, whatsapp: false, interesse: false, mensagem: false });
+    if (empresa.trim()) {
+      setStatus("ok");
+      return;
+    }
+    try {
+      const lastSent = Number(sessionStorage.getItem("novaesweb-lead-sent-at") || 0);
+      if (lastSent && Date.now() - lastSent < 45_000) {
+        return setErro("Aguarde um instante antes de enviar outro pedido.");
+      }
+    } catch {
+      /* sessionStorage pode estar indisponível; o envio segue normalmente. */
+    }
     setStatus("sending");
     try {
       const { error } = await supabase.from("leads").insert({
@@ -76,6 +89,11 @@ export function LeadForm() {
         mensagem: r.data.mensagem || null,
       });
       if (error) throw error;
+      try {
+        sessionStorage.setItem("novaesweb-lead-sent-at", String(Date.now()));
+      } catch {
+        /* ignore */
+      }
       setStatus("ok");
     } catch {
       setStatus("idle");
@@ -95,7 +113,20 @@ export function LeadForm() {
   const describedBy = erro ? "lead-privacy lead-error" : "lead-privacy";
 
   return (
-    <form ref={formRef} onSubmit={enviar} className="grid gap-4 md:grid-cols-2">
+    <form ref={formRef} onSubmit={enviar} className="relative grid gap-4 md:grid-cols-2">
+      <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+        <label>
+          Empresa
+          <input
+            type="text"
+            name="company_website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={empresa}
+            onChange={(e) => setEmpresa(e.target.value)}
+          />
+        </label>
+      </div>
       <label className="grid gap-2 text-sm font-medium">
         <span>Seu nome <span aria-hidden="true">*</span></span>
         <input

@@ -44,7 +44,7 @@ describe("Hero TechText motion preference", () => {
     );
     const { unmount } = render(<HeroTechText />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "O seu crescimento é parte do nosso sucesso.",
+      "Seu site profissional, pronto para vender.",
     );
     expect(screen.queryAllByTestId("animated-line")).toHaveLength(0);
     act(() => {
@@ -88,7 +88,7 @@ describe("Hero TechText motion preference", () => {
 
     render(<HeroTechText />);
     expect(screen.queryAllByTestId("animated-line")).toHaveLength(0);
-    expect(screen.getByText("O seu crescimento é parte do nosso sucesso.")).toHaveClass(
+    expect(screen.getByText("Seu site profissional, pronto para vender.")).toHaveClass(
       "hero-tech-static",
     );
 
@@ -101,7 +101,7 @@ describe("Hero TechText motion preference", () => {
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
     render(<HeroTechText />);
     expect(screen.queryAllByTestId("animated-line")).toHaveLength(0);
-    expect(screen.getByText("O seu crescimento é parte do nosso sucesso.")).toHaveClass(
+    expect(screen.getByText("Seu site profissional, pronto para vender.")).toHaveClass(
       "hero-tech-static",
     );
   });

@@ -51,6 +51,7 @@ describe("Ancoragem de preço anual e renomeação Business -> Pro", () => {
     expect(card).not.toBeNull();
     expect(screen.getByRole("heading", { name: "NOVAES PRO" })).toBeInTheDocument();
     expect(card?.textContent).not.toMatch(/\bBusiness\b/i);
+    expect(card?.textContent).toContain("Prazo estimado: 5 a 8 dias úteis");
 
     const toggleGroup = screen.getByRole("group", { name: "Ciclo de pagamento do plano Novaes Pro" });
     expect(toggleGroup).toBeInTheDocument();
@@ -68,7 +69,7 @@ describe("Ancoragem de preço anual e renomeação Business -> Pro", () => {
 
     // Estado Anual: equivalente mensal em destaque e total anual pequeno e legível abaixo
     expect(screen.getByTestId("price-main-business")).toHaveTextContent("158,33");
-    expect(screen.getByTestId("price-main-business")).toHaveClass("text-white");
+    expect(screen.getByTestId("price-main-business")).toHaveClass("text-foreground");
     expect(screen.getByTestId("price-main-business")).not.toHaveClass("text-neon");
     expect(screen.getByTestId("annual-total-business")).toHaveTextContent(
       "Total de R$ 1.900,00 cobrado anualmente (12 meses)",
@@ -129,7 +130,7 @@ describe("Ancoragem de preço anual e renomeação Business -> Pro", () => {
     expect(screen.getByTestId("price-main-premium")).toHaveTextContent("270,00");
     fireEvent.click(screen.getByRole("button", { name: /Anual \(-16,7%\)/ }));
     expect(screen.getByTestId("price-main-premium")).toHaveTextContent("225,00");
-    expect(screen.getByTestId("price-main-premium")).toHaveClass("text-white");
+    expect(screen.getByTestId("price-main-premium")).toHaveClass("text-foreground");
     expect(screen.getByTestId("annual-total-premium")).toHaveTextContent(
       "Total de R$ 2.700,00 cobrado anualmente (12 meses)",
     );

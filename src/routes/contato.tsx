@@ -17,24 +17,24 @@ export const Route = createFileRoute("/contato")({
       { name: "description", content: "Fale com a NovaesWeb pelo WhatsApp ou envie seu contato para conversar sobre sites, sistemas e serviços digitais. Confira também as dúvidas gerais." },
       { property: "og:title", content: "Contato — NovaesWeb" },
       { property: "og:description", content: "Conte sua ideia e converse com a NovaesWeb sobre seu próximo projeto." },
-      { property: "og:url", content: "https://novaesweb.com.br/contato" },
+      { property: "og:url", content: "https://novaesweb.site/contato" },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "https://novaesweb.com.br/contato" }],
+    links: [{ rel: "canonical", href: "https://novaesweb.site/contato" }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.com.br/" },
-            { "@type": "ListItem", position: 2, name: "Contato", item: "https://novaesweb.com.br/contato" },
+            { "@type": "ListItem", position: 1, name: "Início", item: "https://novaesweb.site/" },
+            { "@type": "ListItem", position: 2, name: "Contato", item: "https://novaesweb.site/contato" },
           ],
         },
         {
           "@type": "ContactPage",
           name: "Contato — NovaesWeb",
-          url: "https://novaesweb.com.br/contato",
+          url: "https://novaesweb.site/contato",
         },
         {
           "@type": "FAQPage",

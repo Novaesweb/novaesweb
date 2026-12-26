@@ -19,8 +19,8 @@ const services = [
 const painToSolution = [
   {
     problem: "Taxas por pedido em aplicativos terceiros",
-    solution: "Site e cardápio próprios sem comissão por venda",
-    detail: "Você mantém sua margem nos pedidos recorrentes e constrói contato direto com quem compra.",
+    solution: "Site e cardápio próprios sem porcentagem sobre a venda",
+    detail: "O valor do pedido fica com o seu negócio. No Pro e no Premium, a cobrança é a mensalidade, a franquia de pedidos aceitos e o valor fixo do excedente.",
   },
   {
     problem: "Mensagens soltas e demora para fechar pedidos no WhatsApp",
@@ -92,8 +92,9 @@ export function BusinessHighlight() {
   if (!plan) return null;
   const quota = plan.orderQuota;
   const benefits = [
+    "Cardápio digital com carrinho e checkout",
+    "Painel para pedidos, produtos, preços e horários",
     `${quota.includedAcceptedOrders} pedidos aceitos por mês incluídos`,
-    `Até ${quota.maxProducts} produtos e ${quota.maxAdmins} administradores no painel`,
     "Hospedagem, suporte e manutenção técnica incluídos",
   ];
 

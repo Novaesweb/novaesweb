@@ -29,9 +29,16 @@ describe("Banner principal da NovaesWeb (#inicio)", () => {
   });
 
   it("preserva imagem, textos e botões originais", () => {
-    expect(heroSection).toContain("SITES E SISTEMAS SOB MEDIDA");
+    expect(heroSection).toContain("SITES E DELIVERY SEM PORCENTAGEM");
     expect(heroSection).toContain("Solicitar orçamento");
     expect(heroSection).toContain("Ver projetos funcionando");
     expect(heroSection).toContain("Mais que sites, criamos identidade!");
+  });
+
+  it("mostra os botões de ação antes da foto no celular", () => {
+    const ctaIndex = heroSection.indexOf("Solicitar orçamento");
+    const mobilePhotoIndex = heroSection.indexOf("lg:hidden");
+    expect(ctaIndex).toBeGreaterThan(-1);
+    expect(mobilePhotoIndex).toBeGreaterThan(ctaIndex);
   });
 });

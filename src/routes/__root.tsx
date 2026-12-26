@@ -82,26 +82,28 @@ const rootJsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://novaesweb.com.br/#organization",
+      "@id": "https://novaesweb.site/#organization",
       name: "NovaesWeb — Soluções Digitais",
-      url: "https://novaesweb.com.br",
-      logo: "https://novaesweb.com.br/favicon.png",
+      url: "https://novaesweb.site",
+      logo: "https://novaesweb.site/favicon.png",
+      image: "https://novaesweb.site/og-image.jpg",
       description:
-        "Criação de sites profissionais, cardápios digitais para delivery sem comissão e sistemas sob medida para empresas.",
-      sameAs: [],
+        "Criação de sites profissionais, cardápios digitais para delivery sem porcentagem sobre a venda e sistemas sob medida para empresas.",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",
+        telephone: "+55-51-99118-9293",
         availableLanguage: "Portuguese",
+        areaServed: "BR",
       },
     },
     {
       "@type": "WebSite",
-      "@id": "https://novaesweb.com.br/#website",
-      url: "https://novaesweb.com.br",
+      "@id": "https://novaesweb.site/#website",
+      url: "https://novaesweb.site",
       name: "NovaesWeb",
       publisher: {
-        "@id": "https://novaesweb.com.br/#organization",
+        "@id": "https://novaesweb.site/#organization",
       },
       inLanguage: "pt-BR",
     },
@@ -113,11 +115,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NovaesWeb — Sites Profissionais e Delivery Sem Comissão" },
+      { title: "NovaesWeb — Sites Profissionais e Delivery Sem Porcentagem" },
       {
         name: "description",
         content:
-          "Criação de sites profissionais, cardápios digitais e sistemas para delivery sem comissão. Fortaleça sua marca e pare de pagar taxas abusivas.",
+          "Criação de sites profissionais, cardápios digitais e sistemas para delivery sem porcentagem sobre a venda. Fortaleça sua marca e pare de pagar taxas abusivas.",
       },
       {
         name: "keywords",
@@ -129,12 +131,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "NovaesWeb" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
-      { property: "og:image", content: "https://novaesweb.com.br/og-image.jpg" },
+      { property: "og:image", content: "https://novaesweb.site/og-image.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "NovaesWeb — Sites, Delivery e Sistemas Sob Medida" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://novaesweb.com.br/og-image.jpg" },
+      { name: "twitter:image", content: "https://novaesweb.site/og-image.jpg" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

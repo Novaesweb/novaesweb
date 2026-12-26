@@ -6,7 +6,7 @@ export const legalDocs: LegalDoc[] = [
     "id": "termos",
     "title": "Termos de Serviço",
     "short": "Termos de Serviço",
-    "updated": "22/10/2026",
+    "updated": "25/12/2026",
     "intro": "Estes termos apresentam os serviços e as condições gerais da NovaesWeb. O escopo específico é definido em proposta ou contrato, sem afastar direitos obrigatórios previstos na legislação brasileira.",
     "sections": [
       {
@@ -19,7 +19,7 @@ export const legalDocs: LegalDoc[] = [
         "h": "2. Proposta, contratação e pagamento",
         "list": [
           "A proposta deve apresentar o plano, o escopo, os materiais necessários, o prazo e os valores. A contratação é formalizada de acordo com a proposta ou o contrato aceitos.",
-          "A criação é uma cobrança única: 50% para iniciar o projeto e 50% na entrega. O Start não tem mensalidade obrigatória nem pagamento mensal da criação. No Pro e no Premium, a mensalidade é separada e começa na ativação do site no ar.",
+          "A criação é uma cobrança única: 50% para iniciar o projeto. No Start, os 50% restantes são pagos antes da publicação. No Pro e no Premium, os 50% restantes são pagos na entrega. O Start não tem mensalidade obrigatória nem pagamento mensal da criação. No Pro e no Premium, a mensalidade é separada e começa na ativação do site no ar. A NovaesWeb não cobra porcentagem sobre o valor das vendas. Pedidos aceitos acima da franquia do plano são cobrados no mês seguinte, conforme a tarifa do plano contratado.",
           "Serviços extras e custos de terceiros devem ser informados e combinados antes da execução. Não se presume autorização para despesas adicionais."
         ]
       },
@@ -27,9 +27,9 @@ export const legalDocs: LegalDoc[] = [
         "h": "3. Planos e prazos estimados",
         "list": [
           "Novaes Start — somente criação por R$ 630,00, sem mensalidade obrigatória; prazo estimado de 2 a 4 dias úteis. Sem suporte, manutenção, hospedagem recorrente ou alterações mensais inclusas. Suporte opcional contratado separadamente por R$ 80,00 por mês.",
-          "Novaes Pro — criação R$ 590,00 + mensalidade R$ 190,00; prazo estimado de 5 a 8 dias úteis.",
-          "Novaes Premium — criação R$ 890,00 + mensalidade R$ 270,00; prazo estimado de 10 a 15 dias úteis. Inclui os recursos listados no plano, não todos os adicionais ou serviços da NovaesWeb.",
-          "Novaes Personalizado — proposta sob medida para combinar recursos, módulos opcionais, automações e integrações oferecidos pela NovaesWeb, conforme compatibilidade, disponibilidade, escopo e orçamento aprovados.",
+          "Novaes Pro — criação R$ 590,00 + mensalidade R$ 190,00, ou R$ 1.900,00 no plano anual; prazo estimado de 5 a 8 dias úteis. Inclui 340 pedidos aceitos por mês. Cada pedido aceito acima da franquia custa R$ 0,20 e é cobrado no mês seguinte. Atingir a franquia não bloqueia novos pedidos.",
+          "Novaes Premium — criação R$ 890,00 + mensalidade R$ 270,00, ou R$ 2.700,00 no plano anual; prazo estimado de 10 a 15 dias úteis. Inclui 750 pedidos aceitos por mês. Cada pedido aceito acima da franquia custa R$ 0,15 e é cobrado no mês seguinte. Atingir a franquia não bloqueia novos pedidos. Inclui os recursos listados no plano, não todos os adicionais ou serviços da NovaesWeb.",
+          "Novaes Empresarial — proposta sob medida para redes, alto volume ou necessidades específicas, com franquia de pedidos, limites, módulos e infraestrutura definidos em contrato.",
           "Os prazos começam após o recebimento dos materiais e das informações necessários. Mudanças de escopo e eventuais impedimentos devem ser comunicados e ajustados com o cliente.",
           "A descrição do plano e a proposta determinam os recursos incluídos. Módulos em planejamento ou sob consulta não são promessa de disponibilidade imediata."
         ]
